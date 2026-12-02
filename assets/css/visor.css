@@ -1,0 +1,8 @@
+/* Páginas de documentos y evidencias */
+.visor-pagina { padding: 2.5rem 1.25rem 4rem; display: grid; gap: 2rem; }
+.visor-cabecera h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.visor-pdf object { display: block; width: 100%; height: 80vh; background: #fff; }
+.visor-galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem; }
+.visor-galeria figure { margin: 0; overflow: hidden; }
+.visor-galeria img { display: block; width: 100%; height: auto; border-bottom: var(--borde) solid var(--tinta); background: #fff; }
+.visor-galeria figcaption { padding: .7rem 1rem; font-weight: 700; }
