@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--vincula la wea esa-->
+   <link rel="stylesheet" href="css/bootstrap.min.css" >
+  <link rel="stylesheet" href="css/fuentes.css">
+
+  <style>
+    :root {
+      --tj-tinta: #17224d;
+      --tj-tajibo: #c9206a;
+      --tj-sol: #ffc83d;
+      --tj-bruma: #f3f5fb;
+
+      --bs-body-font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --bs-body-color: #1d2340;
+      --bs-body-bg: #ffffff;
+      --bs-link-color: var(--tj-tajibo);
+      --bs-link-hover-color: #9d1450;
+      --bs-border-radius: .5rem;
+    }
+
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    :focus-visible { outline: 3px solid var(--tj-sol); outline-offset: 2px; }
+
+    /* ---------- Navbar ---------- */
+    .navbar { background: var(--tj-tinta); }
+    .navbar-brand { color: #fff; font-size: 1.6rem; }
+    .navbar-brand:hover { color: #fff; }
+    .marca-24 {
+      background: var(--tj-sol);
+      color: var(--tj-tinta);
+      padding: 0 .4rem;
+      border-radius: .35rem;
+      margin-left: .15rem;
+    }
+    .navbar .nav-link { color: rgba(255,255,255,.85); font-weight: 500; }
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active { color: var(--tj-sol); }
+    .navbar-toggler { border-color: rgba(255,255,255,.5); }
+
+    /* ---------- Carousel ---------- */
+    .carousel-item {
+      height: min(72vh, 600px);
+      min-height: 380px;
+      background: linear-gradient(135deg, var(--tj-tinta), var(--tj-tajibo));
+    }
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .carousel-caption {
+      left: 0;
+      right: auto;
+      bottom: 0;
+      text-align: left;
+      max-width: 34rem;
+      padding: 1.5rem 2rem 2.5rem;
+      background: var(--tj-tinta);
+      border-top-right-radius: 1rem;
+    }
+    .carousel-caption h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; }
+    .carousel-caption p  { margin-bottom: 0; }
+    .carousel-indicators [data-bs-target] { background-color: var(--tj-sol); }
+
+    /* ---------- Botones ---------- */
+    .btn-tajibo {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--tj-tajibo);
+      --bs-btn-border-color: var(--tj-tajibo);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #9d1450;
+      --bs-btn-hover-border-color: #9d1450;
+      --bs-btn-active-bg: #86103f;
+      --bs-btn-active-border-color: #86103f;
+      --bs-btn-focus-shadow-rgb: 255, 200, 61;
+      font-weight: 700;
+    }
+
+    /* ---------- Secciones ---------- */
+    .seccion { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+    .seccion-bruma { background: var(--tj-bruma); }
+    .seccion h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    .intro { max-width: 40rem; }
+
+    /* ---------- Tarjetas ---------- */
+    .tarjeta-producto { border: 0; box-shadow: 0 2px 0 rgba(23,34,77,.12); }
+    .tarjeta-producto .card-header {
+      border: 0;
+      padding: 1.5rem 1.25rem;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+    .cab-tinta  { background: var(--tj-tinta);  color: #fff; }
+    .cab-tajibo { background: var(--tj-tajibo); color: #fff; }
+    .cab-sol    { background: var(--tj-sol);    color: var(--tj-tinta); }
+    .tarjeta-producto .card-footer { background: transparent; border: 0; padding: 0 1.25rem 1.25rem; }
+
+    /* ---------- Horarios ---------- */
+    .horarios dt { font-weight: 700; }
+    .horarios dd { margin-bottom: .9rem; }
+    .horarios .abierto {
+      display: inline-block;
+      background: var(--tj-sol);
+      color: var(--tj-tinta);
+      font-weight: 800;
+      padding: .15rem .6rem;
+      border-radius: .35rem;
+    }
+
+    /* ---------- Footer ---------- */
+    .pie { background: var(--tj-tinta); color: rgba(255,255,255,.85); }
+    .pie h2 { font-size: 1.1rem; color: #fff; }
+    .pie a { color: #fff; text-decoration-color: var(--tj-sol); text-underline-offset: 3px; }
+    .pie a:hover { color: var(--tj-sol); }
+    .pie address { font-style: normal; }
+    .pie .legal { border-top: 1px solid rgba(255,255,255,.2); }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+
+<body>
+      <!-- ===================== ENCABEZADO / NAVBAR ===================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">Tajibo<span class="marca-24">24</span></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal" aria-controls="menuPrincipal"
+                aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#horarios">Horarios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== CAROUSEL ===================== -->
+    <section id="inicio" aria-label="Novedades de la tienda">
+      <div id="carruselTienda" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carruselTienda" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Imagen 1"></button>
+          <button type="button" data-bs-target="#carruselTienda" data-bs-slide-to="1" aria-label="Imagen 2"></button>
+          <button type="button" data-bs-target="#carruselTienda" data-bs-slide-to="2" aria-label="Imagen 3"></button>
+          <button type="button" data-bs-target="#carruselTienda" data-bs-slide-to="3" aria-label="Imagen 4"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <figure class="carousel-item active m-0">
+            <img src="img/saltenas.webp" alt="Cinco salteñas doradas sobre una tabla de madera con un vasito de llajua">
+            <figcaption class="carousel-caption">
+              <h2>Salteñas calientes desde las 6 a. m.</h2>
+              <p>Hechas cada mañana. Llévalas con un café recién colado.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="carousel-item m-0">
+            <img src="img/gaseosa.webp" alt="Botella de gaseosa helada junto a un vaso con hielo y salpicaduras">
+            <figcaption class="carousel-caption">
+              <h2>Bebidas bien frías, a toda hora</h2>
+              <p>Gaseosas, jugos, agua y energizantes para el calor cruceño.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="carousel-item m-0">
+            <img src="img/mostrador.jpg" alt="Persona recargando su celular en el mostrador">
+            <figcaption class="carousel-caption">
+              <h2>Recargas y pago de servicios</h2>
+              <p>Saldo para tu celular, luz, agua e internet sin hacer fila en el banco.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="carousel-item m-0">
+            <img src="img/tienda.jpg" alt="Fachada de la tienda iluminada de noche">
+            <figcaption class="carousel-caption">
+              <h2>Abierto las 24 horas, todos los días</h2>
+              <p>Si es de madrugada y te falta algo, aquí hay luz encendida.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselTienda" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselTienda" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== TARJETAS ===================== -->
+    <section id="productos" class="seccion" aria-labelledby="titulo-productos">
+      <div class="container">
+        <header class="mb-5 intro">
+          <h2 id="titulo-productos">Lo que más se lleva la gente</h2>
+          <p class="lead mb-0">Tres cosas por las que nos visitan todos los días.</p>
+        </header>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card tarjeta-producto h-100">
+              <header class="card-header cab-tinta">Combo almuerzo</header>
+              <div class="card-body">
+                <h3 class="h5 card-title">Sándwich + bebida + fruta</h3>
+                <p class="card-text">Armado al momento, con gaseosa o jugo a elección. Ideal si almuerzas en el trabajo.</p>
+              </div>
+              <footer class="card-footer">
+                <p class="fw-bold mb-2">Bs 22</p>
+                <a href="#contacto" class="btn btn-tajibo">Hacer un pedido</a>
+              </footer>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card tarjeta-producto h-100">
+              <header class="card-header cab-tajibo">Salteñas y café</header>
+              <div class="card-body">
+                <h3 class="h5 card-title">Horneadas cada mañana</h3>
+                <p class="card-text">De carne, pollo y vegetarianas. Salen del horno entre las 6 y las 10 de la mañana.</p>
+              </div>
+              <footer class="card-footer">
+                <p class="fw-bold mb-2">Desde Bs 8</p>
+                <a href="#horarios" class="btn btn-tajibo">Ver horarios</a>
+              </footer>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card tarjeta-producto h-100">
+              <header class="card-header cab-sol">Recargas y pagos</header>
+              <div class="card-body">
+                <h3 class="h5 card-title">Resuelve trámites sin salir del barrio</h3>
+                <p class="card-text">Recarga tu celular y paga luz, agua, internet o tu tarjeta de transporte en el mostrador.</p>
+              </div>
+              <footer class="card-footer">
+                <p class="fw-bold mb-2">Sin costo extra en recargas</p>
+                <a href="#contacto" class="btn btn-tajibo">Consultar servicios</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HORARIOS + FORMULARIO ===================== -->
+    <section id="contacto" class="seccion seccion-bruma" aria-labelledby="titulo-contacto">
+      <div class="container">
+        <div class="row g-5">
+
+          <aside id="horarios" class="col-12 col-lg-4" aria-labelledby="titulo-horarios">
+            <h2 id="titulo-horarios" class="h3">Horarios</h2>
+            <p><span class="abierto">Abierto 24 horas</span></p>
+            <dl class="horarios">
+              <dt>Tienda y bebidas</dt>
+              <dd>Todos los días, las 24 horas</dd>
+              <dt>Salteñas y panadería</dt>
+              <dd>6:00 a 10:00 y 16:00 a 19:00</dd>
+              <dt>Pago de servicios</dt>
+              <dd>Lunes a sábado, 7:00 a 22:00</dd>
+            </dl>
+          </aside>
+
+          <div class="col-12 col-lg-8">
+            <h2 id="titulo-contacto">Escríbenos</h2>
+            <p class="intro">Cuéntanos qué necesitas: pedidos grandes para eventos, sugerencias o dudas. Respondemos en el día.</p>
+
+            <form id="formContacto" class="needs-validation" novalidate action="#" method="post">
+              <fieldset>
+                <legend class="visually-hidden">Formulario de contacto</legend>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="nombre" class="form-label">Nombre completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" autocomplete="name" required>
+                    <div class="invalid-feedback">Escribe tu nombre.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="correo" class="form-label">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo" name="correo" autocomplete="email" required>
+                    <div class="invalid-feedback">Escribe un correo válido, por ejemplo nombre@correo.com.</div>
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="telefono" class="form-label">Teléfono <span class="text-body-secondary">(opcional)</span></label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono" autocomplete="tel">
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <label for="asunto" class="form-label">Asunto</label>
+                    <select class="form-select" id="asunto" name="asunto" required>
+                      <option value="" selected disabled>Elige una opción</option>
+                      <option>Pedido para evento</option>
+                      <option>Pago de servicios</option>
+                      <option>Sugerencia</option>
+                      <option>Otro</option>
+                    </select>
+                    <div class="invalid-feedback">Elige un asunto.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" name="mensaje" rows="5" minlength="10" required></textarea>
+                    <div class="invalid-feedback">Escribe un mensaje de al menos 10 caracteres.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="acepto" required>
+                      <label class="form-check-label" for="acepto">Acepto que Tajibo 24 use mis datos para responder este mensaje.</label>
+                      <div class="invalid-feedback">Debes aceptar para poder enviar.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-tajibo btn-lg">Enviar mensaje</button>
+                  </div>
+
+                  <div class="col-12">
+                    <div id="avisoEnviado" class="alert alert-success d-none mb-0" role="status">
+                      Mensaje enviado. Te responderemos hoy mismo.
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer id="ubicacion" class="pie pt-5">
+    <div class="container">
+      <div class="row g-4 pb-4">
+
+        <section class="col-12 col-md-6 col-lg-4" aria-labelledby="pie-contacto">
+          <h2 id="pie-contacto">Visítanos</h2>
+          <address class="mb-0">
+            <strong>Tajibo 24 Minimarket</strong><br>
+            Av. Cristo Redentor #1234, 2.º anillo<br>
+            Santa Cruz de la Sierra, Bolivia<br>
+            Tel.: <a href="tel:+59133000000">+591 3 300 0000</a><br>
+            WhatsApp: <a href="https://wa.me/59170000000">+591 700 00000</a><br>
+            Correo: <a href="mailto:hola@tajibo24.example">hola@tajibo24.example</a>
+          </address>
+        </section>
+
+        <nav class="col-6 col-md-3 col-lg-2" aria-labelledby="pie-enlaces">
+          <h2 id="pie-enlaces">Enlaces</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#horarios">Horarios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <nav class="col-6 col-md-3 col-lg-3" aria-labelledby="pie-redes">
+          <h2 id="pie-redes">Síguenos</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">TikTok</a></li>
+          </ul>
+        </nav>
+
+        <section class="col-12 col-lg-3" aria-labelledby="pie-info">
+          <h2 id="pie-info">Información</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="#">Términos y condiciones</a></li>
+            <li><a href="#">Política de privacidad</a></li>
+            <li><a href="#">Libro de reclamos</a></li>
+          </ul>
+        </section>
+
+      </div>
+
+      <div class="legal py-3 small">
+        <p class="mb-0">&copy; <time id="anio" datetime="2026">2026</time> Tajibo 24. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.8 JS (local) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Año actual en el pie de página
+    const anio = document.getElementById('anio');
+    anio.textContent = new Date().getFullYear();
+    anio.dateTime = anio.textContent;
+
+    // Validación del formulario con Bootstrap
+    const formulario = document.getElementById('formContacto');
+    const aviso = document.getElementById('avisoEnviado');
+
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      if (!formulario.checkValidity()) {
+        evento.stopPropagation();
+        aviso.classList.add('d-none');
+      } else {
+        // Aquí iría el envío real (fetch/backend). Por ahora solo se muestra el aviso.
+        aviso.classList.remove('d-none');
+        formulario.reset();
+        formulario.classList.remove('was-validated');
+        return;
+      }
+      formulario.classList.add('was-validated');
+    });
+
+    // Marca como activa la opción del menú según la sección visible
+    const enlaces = document.querySelectorAll('.navbar-nav .nav-link');
+    const secciones = [...enlaces].map(a => document.querySelector(a.getAttribute('href')));
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach(e => {
+        if (e.isIntersecting) {
+          enlaces.forEach(a => {
+            const activo = a.getAttribute('href') === '#' + e.target.id;
+            a.classList.toggle('active', activo);
+            activo ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secciones.forEach(s => s && observador.observe(s));
+  </script>
+    <!--aca el codigo de la IA-->
+<button class="btn btn-primary">ggg</button>
+    <!--vincula el js-->
+    <script>
+        //codigo java
+        </script>
+        <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
