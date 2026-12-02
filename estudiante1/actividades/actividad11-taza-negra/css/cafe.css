@@ -1,0 +1,68 @@
+/* Tema café — se carga DESPUÉS de carousel.css / sign-in.css para sobrescribir */
+:root {
+  --espresso: #2a1b14;
+  --caramelo: #b9772f;
+  --espuma: #f3ece2;
+  --salvia: #5f6f52;
+  --tostado: #6b4226;
+}
+
+body {
+  background: var(--espuma);
+  color: var(--espresso);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, .navbar-brand, .featurette-heading {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+.navbar-cafe { background: var(--espresso); }
+.navbar-cafe .nav-link.active { color: var(--caramelo); }
+
+.btn-cafe {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--caramelo);
+  --bs-btn-border-color: var(--caramelo);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tostado);
+  --bs-btn-hover-border-color: var(--tostado);
+  --bs-btn-active-bg: var(--tostado);
+  --bs-btn-active-border-color: var(--tostado);
+  --bs-btn-focus-shadow-rgb: 185, 119, 47;
+}
+
+/* Carrusel: fondos de color + taza dibujada con SVG (sin imágenes externas) */
+.carousel-item { color: #fff; overflow: hidden; }
+.slide-1 { background: linear-gradient(120deg, #2a1b14 30%, #6b4226); }
+.slide-2 { background: linear-gradient(120deg, #1f2a33 30%, #3e5f73); }
+.slide-3 { background: linear-gradient(120deg, #34402b 30%, #5f6f52); }
+
+.slide-art {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: min(18rem, 40vw);
+  transform: translateY(-55%);
+  color: rgba(255, 255, 255, .16);
+}
+
+/* Columnas de tipos de café */
+.marketing .bd-icon {
+  width: 8rem; height: 8rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--espresso);
+  color: var(--caramelo);
+}
+.marketing .bd-icon svg { width: 4.5rem; height: 4.5rem; }
+
+.featurette-heading { color: var(--espresso); }
+.tabla-cafes th { color: var(--tostado); }
+
+footer { color: var(--tostado); }
+
+/* Login */
+.form-signin .btn-cafe { font-weight: 600; }
+.form-signin .logo-taza { width: 72px; height: 72px; color: var(--caramelo); }

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taza Negra · Todo sobre el café</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/carousel.css" rel="stylesheet" />
+    <link href="css/cafe.css" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Símbolo reutilizable: taza -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="taza" viewBox="0 0 120 120">
+        <path d="M22 48h64v22a28 28 0 0 1-28 28H50a28 28 0 0 1-28-28z" fill="currentColor" />
+        <path d="M86 54h8a12 12 0 0 1 0 24h-10" fill="none" stroke="currentColor" stroke-width="7" />
+        <rect x="14" y="104" width="86" height="6" rx="3" fill="currentColor" />
+        <path d="M44 36c-6-8 6-12 0-22M62 36c-6-8 6-12 0-22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".6" />
+      </symbol>
+    </svg>
+
+    <header>
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top navbar-cafe">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">Taza Negra</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#inicio">Inicio</a></li>
+              <li class="nav-item"><a class="nav-link" href="#tipos">Tipos de café</a></li>
+              <li class="nav-item"><a class="nav-link" href="#preparacion">Preparación</a></li>
+              <li class="nav-item"><a class="nav-link" href="#origen">Origen</a></li>
+            </ul>
+            <a class="btn btn-cafe" href="login.html">Ingresar</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Carrusel -->
+      <div id="inicio" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#inicio" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Espresso"></button>
+          <button type="button" data-bs-target="#inicio" data-bs-slide-to="1" aria-label="Cold brew"></button>
+          <button type="button" data-bs-target="#inicio" data-bs-slide-to="2" aria-label="Café de altura"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item slide-1 active">
+            <svg class="slide-art" aria-hidden="true"><use href="#taza" /></svg>
+            <div class="container">
+              <div class="carousel-caption text-start">
+                <h1>El espresso, en su punto</h1>
+                <p>Treinta segundos, nueve bares de presión y una crema espesa que lo cambia todo.</p>
+                <p><a class="btn btn-lg btn-cafe" href="#preparacion">Aprende a prepararlo</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item slide-2">
+            <svg class="slide-art" aria-hidden="true"><use href="#taza" /></svg>
+            <div class="container">
+              <div class="carousel-caption">
+                <h1>Cold brew para días de calor</h1>
+                <p>Doce horas de infusión en frío para un café suave, dulce y poco ácido.</p>
+                <p><a class="btn btn-lg btn-cafe" href="#tipos">Ver tipos de café</a></p>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-item slide-3">
+            <svg class="slide-art" aria-hidden="true"><use href="#taza" /></svg>
+            <div class="container">
+              <div class="carousel-caption text-end">
+                <h1>Café de altura, cosecha local</h1>
+                <p>Granos cultivados entre 1.200 y 1.800 metros, con notas a chocolate y fruta.</p>
+                <p><a class="btn btn-lg btn-cafe" href="#origen">Conoce su origen</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#inicio" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#inicio" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+
+      <div class="container marketing">
+        <!-- Tipos de café -->
+        <div class="row" id="tipos">
+          <div class="col-lg-4">
+            <div class="bd-icon"><svg aria-hidden="true"><use href="#taza" /></svg></div>
+            <h2 class="fw-normal">Espresso</h2>
+            <p>Café corto e intenso, base de casi todas las bebidas de cafetería.</p>
+            <p><a class="btn btn-outline-dark" href="#preparacion">Ver detalles</a></p>
+          </div>
+          <div class="col-lg-4">
+            <div class="bd-icon"><svg aria-hidden="true"><use href="#taza" /></svg></div>
+            <h2 class="fw-normal">Capuchino</h2>
+            <p>Un tercio de espresso, un tercio de leche caliente y un tercio de espuma.</p>
+            <p><a class="btn btn-outline-dark" href="#preparacion">Ver detalles</a></p>
+          </div>
+          <div class="col-lg-4">
+            <div class="bd-icon"><svg aria-hidden="true"><use href="#taza" /></svg></div>
+            <h2 class="fw-normal">Filtrado</h2>
+            <p>Agua que pasa lenta por el café molido: limpio, aromático y ligero.</p>
+            <p><a class="btn btn-outline-dark" href="#preparacion">Ver detalles</a></p>
+          </div>
+        </div>
+
+        <hr class="featurette-divider" />
+
+        <!-- Preparación -->
+        <div class="row featurette" id="preparacion">
+          <div class="col-md-7">
+            <h2 class="featurette-heading fw-normal lh-1">Un buen filtrado en cuatro pasos</h2>
+            <ol class="lead mt-4">
+              <li>Muele 15 g de café justo antes de preparar.</li>
+              <li>Humedece el filtro y el café con un poco de agua a 92 °C.</li>
+              <li>Espera 30 segundos para que el café libere gases.</li>
+              <li>Vierte 250 ml de agua en círculos, en unos 3 minutos.</li>
+            </ol>
+          </div>
+          <div class="col-md-5">
+            <table class="table table-sm tabla-cafes align-middle mt-md-5">
+              <thead>
+                <tr><th>Bebida</th><th>Café</th><th>Volumen</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Espresso</td><td>18 g</td><td>36 ml</td></tr>
+                <tr><td>Capuchino</td><td>18 g</td><td>150 ml</td></tr>
+                <tr><td>Filtrado</td><td>15 g</td><td>250 ml</td></tr>
+                <tr><td>Cold brew</td><td>60 g</td><td>1 litro</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <hr class="featurette-divider" />
+
+        <!-- Origen -->
+        <div class="row featurette" id="origen">
+          <div class="col-md-7 order-md-2">
+            <h2 class="featurette-heading fw-normal lh-1">Del cafetal a tu taza</h2>
+            <p class="lead mt-4">
+              El café crece mejor en climas de altura, con sombra y lluvias bien repartidas.
+              Se cosecha a mano, se lava o se seca al sol y se tuesta en lotes pequeños
+              para conservar su aroma.
+            </p>
+          </div>
+          <div class="col-md-5 order-md-1">
+            <div class="bd-icon rounded-circle mx-auto" style="width:14rem;height:14rem;display:grid;place-items:center;background:var(--espresso);color:var(--caramelo)">
+              <svg aria-hidden="true" style="width:8rem;height:8rem"><use href="#taza" /></svg>
+            </div>
+          </div>
+        </div>
+
+        <hr class="featurette-divider" />
+      </div>
+    </main>
+
+    <footer class="container">
+      <p class="float-end"><a href="#inicio">Volver arriba</a></p>
+      <p>&copy; 2026 Taza Negra. Hecho con Bootstrap 5.3.8.</p>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
