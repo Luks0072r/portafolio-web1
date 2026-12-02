@@ -18,8 +18,8 @@
   }
 
   var guardado = leerTema();
-  var prefiereOscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  aplicarTema(guardado || (prefiereOscuro ? "oscuro" : "claro"));
+  
+  aplicarTema(guardado || "oscuro");
 
   document.addEventListener("DOMContentLoaded", function () {
     aplicarTema(raiz.getAttribute("data-tema"));
