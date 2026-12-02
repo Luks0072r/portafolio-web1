@@ -38,7 +38,7 @@ Cada página de estudiante se arma desde su `js/datos.js`; para agregar una acti
 
 ## Tecnologías
 
-HTML, CSS y JavaScript sin frameworks de compilación. Bootstrap 5.3 y Bootstrap Icons **en local** (`assets/vendor/`), fuentes Archivo, Archivo Black y DM Mono también en local. Diseño neo-brutalista adaptable a celular, con tema claro y oscuro, filtros por unidad, buscador y modo presentación.
+HTML, CSS y JavaScript sin frameworks de compilación. Bootstrap 5.3 y Bootstrap Icons **en local** (`assets/vendor/`), fuentes Orbitron, Chakra Petch y Share Tech Mono también en local. Diseño cyberpunk RGB adaptable a celular, con modo oscuro por defecto y modo claro, filtros por unidad, buscador y modo presentación.
 
 ## Ver en local
 
