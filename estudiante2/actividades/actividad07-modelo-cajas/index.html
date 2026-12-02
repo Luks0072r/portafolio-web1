@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo de cajas · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .lienzo {
+      position: relative;
+      padding: 2.6rem 2rem;
+      border: 1px dashed rgba(168, 184, 205, .35);
+      border-radius: 1rem;
+      background:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px),
+        rgba(5, 7, 13, .7);
+      background-size: 22px 22px;
+      overflow: hidden;
+    }
+
+    .caja-demo {
+      width: 240px;
+      box-sizing: content-box;
+      margin: 40px auto;
+      padding: 24px;
+      border: 6px solid var(--violeta);
+      background: rgba(0, 255, 157, .12);
+      color: var(--texto);
+      font-family: var(--mono);
+      text-align: center;
+      transition: margin .18s ease, padding .18s ease, border-width .18s ease;
+    }
+
+    .caja-demo .contenido {
+      display: block;
+      padding: .5rem;
+      border: 1px dashed rgba(0, 255, 157, .7);
+      background: rgba(0, 255, 157, .08);
+    }
+
+    .caja-abs {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      padding: .45rem .7rem;
+      border: 1px solid var(--ambar);
+      border-radius: .5rem;
+      color: var(--ambar);
+      background: rgba(255, 189, 62, .1);
+      font-family: var(--mono);
+      font-size: .78rem;
+    }
+
+    .controles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      margin: 1.3rem 0;
+    }
+
+    .control {
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--linea);
+      border-radius: .8rem;
+      background: rgba(16, 22, 37, .85);
+    }
+
+    .control label { display: flex; justify-content: space-between; gap: .5rem; color: var(--texto); font-weight: 600; }
+    .control output { color: var(--verde); font-family: var(--mono); }
+    .control input[type="range"] { width: 100%; margin-top: .7rem; accent-color: var(--verde); }
+
+    .formula {
+      padding: .8rem 1rem;
+      border-radius: .7rem;
+      background: rgba(0, 255, 157, .07);
+      border: 1px solid rgba(0, 255, 157, .3);
+      color: var(--verde);
+      font-family: var(--mono);
+      font-size: .92rem;
+    }
+
+    .leyenda { display: flex; flex-wrap: wrap; gap: .9rem; margin: .8rem 0; font-size: .85rem; color: var(--suave); }
+    .leyenda span::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .35rem; border-radius: .2rem; vertical-align: -1px; }
+    .leyenda .l1::before { background: rgba(0,255,157,.35); }
+    .leyenda .l2::before { background: var(--violeta); }
+    .leyenda .l3::before { background: transparent; border: 1px dashed var(--suave); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>07</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-7">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 2</span>
+        <span class="pill violeta">Sitio web</span>
+        <span class="pill ambar">18 sept 2026</span>
+      </div>
+      <h1>Modelo de <span>cajas</span></h1>
+      <p class="lead">Cada elemento de una página es una caja rectangular. Mueve los controles para ver cómo el contenido, el relleno, el borde y el margen cambian su tamaño.</p>
+    </header>
+
+    <h2>Laboratorio de cajas</h2>
+    <p>La caja verde tiene un ancho de contenido fijo de <strong>240 px</strong>. Lo demás se calcula con las cuatro capas del modelo.</p>
+
+    <div class="lienzo">
+      <div class="caja-demo" id="cajaDemo">
+        <span class="contenido">contenido · 240 px</span>
+      </div>
+      <span class="caja-abs">position: absolute</span>
+    </div>
+
+    <div class="leyenda">
+      <span class="l1">contenido</span>
+      <span class="l2">borde</span>
+      <span class="l3">margen (espacio exterior)</span>
+    </div>
+
+    <div class="controles">
+      <div class="control">
+        <label for="margen">Margen <output id="valMargen">40 px</output></label>
+        <input type="range" id="margen" min="0" max="80" value="40">
+      </div>
+      <div class="control">
+        <label for="relleno">Relleno (padding) <output id="valRelleno">24 px</output></label>
+        <input type="range" id="relleno" min="0" max="60" value="24">
+      </div>
+      <div class="control">
+        <label for="borde">Borde <output id="valBorde">6 px</output></label>
+        <input type="range" id="borde" min="0" max="30" value="6">
+      </div>
+    </div>
+
+    <p class="formula" id="salida" aria-live="polite">Ancho total = 240 + 2 × 24 + 2 × 6 = 300 px</p>
+
+    <h2>Las cuatro capas</h2>
+    <table class="tabla">
+      <thead><tr><th>Capa</th><th>Propiedad CSS</th><th>Qué controla</th></tr></thead>
+      <tbody>
+        <tr><td>Contenido</td><td><code>width</code> / <code>height</code></td><td>El texto, la imagen o el video que va dentro.</td></tr>
+        <tr><td>Relleno</td><td><code>padding</code></td><td>El espacio entre el contenido y el borde.</td></tr>
+        <tr><td>Borde</td><td><code>border</code></td><td>La línea que enmarca el relleno y el contenido.</td></tr>
+        <tr><td>Margen</td><td><code>margin</code></td><td>El espacio exterior que separa la caja de sus vecinas.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>El código</h2>
+    <pre class="codigo"><code>.caja {
+  width: 240px;          /* contenido */
+  padding: 24px;         /* relleno */
+  border: 6px solid #b06cff;
+  margin: 40px auto;     /* margen */
+}
+
+/* La caja absoluta sale del flujo normal */
+.etiqueta {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+}</code></pre>
+
+    <div class="aviso">
+      <strong>Ojo con box-sizing:</strong> por defecto, <code>width</code> solo cuenta el contenido. Con <code>box-sizing: border-box</code> el ancho incluye relleno y borde, y la caja deja de crecer al agregar padding.
+    </div>
+
+    <footer class="pie">Actividad 07 · Modelo de cajas · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+
+  <script>
+    (function () {
+      var margen = document.getElementById("margen");
+      var relleno = document.getElementById("relleno");
+      var borde = document.getElementById("borde");
+      var caja = document.getElementById("cajaDemo");
+      var salida = document.getElementById("salida");
+
+      function actualizar() {
+        var m = Number(margen.value);
+        var p = Number(relleno.value);
+        var b = Number(borde.value);
+        caja.style.margin = m + "px auto";
+        caja.style.padding = p + "px";
+        caja.style.borderWidth = b + "px";
+        document.getElementById("valMargen").textContent = m + " px";
+        document.getElementById("valRelleno").textContent = p + " px";
+        document.getElementById("valBorde").textContent = b + " px";
+        salida.textContent = "Ancho total = 240 + 2 × " + p + " + 2 × " + b + " = " + (240 + 2 * p + 2 * b) + " px";
+      }
+
+      [margen, relleno, borde].forEach(function (c) { c.addEventListener("input", actualizar); });
+      actualizar();
+    })();
+  </script>
+</body>
+</html>

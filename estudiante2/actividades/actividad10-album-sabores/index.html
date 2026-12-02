@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabores de Santa Cruz - Comida típica cruceña</title>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/custom.css" rel="stylesheet">
+<style>
+  /* Todas las fotos con el mismo tamaño, sin deformarse */
+  .card-img-top { height: 220px; object-fit: cover; width: 100%; }
+</style>
+</head>
+<body>
+<header data-bs-theme="dark">
+  <div class="collapse text-bg-dark" id="navbarHeader"><div class="container"><div class="row">
+    <div class="col-sm-8 col-md-7 py-4"><h4>Acerca de</h4><p class="text-body-secondary">Galería de los platos más representativos de la gastronomía del oriente boliviano. Proyecto de la Unidad 3 con Bootstrap 5.3.</p></div>
+    <div class="col-sm-4 offset-md-1 py-4"><h4>Contacto</h4><ul class="list-unstyled"><li><a href="#" class="text-white">Facebook</a></li><li><a href="#" class="text-white">Instagram</a></li><li><a href="#" class="text-white">Correo</a></li></ul></div>
+  </div></div></div>
+  <div class="navbar navbar-dark bg-dark shadow-sm"><div class="container">
+    <a href="#" class="navbar-brand d-flex align-items-center"><strong>🍽️ Sabores de Santa Cruz</strong></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Menú"><span class="navbar-toggler-icon"></span></button>
+  </div></div>
+</header>
+<main>
+  <section class="py-5 text-center container hero"><div class="row py-lg-5"><div class="col-lg-6 col-md-8 mx-auto">
+    <h1 class="fw-light">Comida típica cruceña</h1>
+    <p class="lead text-body-secondary">Del majadito al sonso: un recorrido por los sabores que definen a Santa Cruz de la Sierra y el oriente de Bolivia.</p>
+    <p><a href="#platos" class="btn btn-warning my-2">Ver platos</a> <a href="#" class="btn btn-secondary my-2">Recetas</a></p>
+  </div></div></section>
+  <div class="album py-5 bg-body-tertiary" id="platos"><div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/majadito.png" class="card-img-top" alt="Majadito" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Majadito</h5><p class="card-text">El majadito es un plato tradicional del oriente boliviano a base de arroz y charque (carne de res deshidratada). Su nombre proviene de la técnica de majar la carne en un mortero de madera llamado tacú. Se prepara sofreír cebolla, ajo, pimiento morrón y tomate con urucú, que le da su característico color anaranjado, y se cocina el arroz con el caldo de la carne, el charque desmenuzado y especias como comino y pimienta. Se sirve acompañado de huevo frito, plátano frito y, a veces, yuca.</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Majadito" data-desc="Arroz con charque desmenuzado, huevo frito y plátano. El desayuno cruceño por excelencia.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/sopa-mani.png" class="card-img-top" alt="Sopa de maní" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Sopa de maní</h5><p class="card-text">La sopa de maní es una de las sopas más tradicionales de la gastronomía boliviana. Se prepara a base de maní crudo pelado, que se licúa con caldo hasta formar una pasta espesa, y se cocina junto con carne de res o pollo, zanahoria, papa, arvejas, cebolla, ajo, pimiento morrón, apio y perejil. Se sazona con comino, orégano, sal y pimienta, y según la región se le agrega arroz o fideos. Es una sopa espesa y reconfortante que se sirve como plato principal, generalmente acompañada de llajua</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Sopa de maní" data-desc="Sopa espesa de maní con papas fritas y carne, infaltable en los almuerzos de domingo.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/locro.png" class="card-img-top" alt="Locro cruceño" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Locro cruceño</h5><p class="card-text">El locro cruceño es un caldo tradicional de Santa Cruz, Bolivia, que a diferencia del locro andino a base de maíz y zapallo, se prepara con arroz, carne (gallina criolla o charque), plátano verde, papa, cebolla, pimentón y urucú, que le da un color rojizo. Existe principalmente en dos variantes: el locro de gallina, considerado un plato "milagroso" para aliviar resfriados, y el locro carretero, que se hace con charque y hueso de res, y se acompaña de yuca y plátano frito. Se cocina a fuego lento hasta que el arroz y la carne estén bien cocidos, y se sirve caliente, tradicionalmente en platos de barro, acompañado de llajua..</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Locro cruceño" data-desc="Arroz con pollo o charque cocido con especias; plato de fiestas y reuniones familiares.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/Cunape.png" class="card-img-top" alt="Cuñapé" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Cuñapé</h5><p class="card-text">El cuñapé es un horneado tradicional del oriente boliviano, especialmente de Santa Cruz, elaborado a base de almidón de yuca y queso. Su nombre proviene del guaraní y significa "mujer pequeña". Para prepararlo se mezcla el almidón de yuca con queso rallado (generalmente queso criollo o chaqueño), huevo, mantequilla, leche, sal y azúcar, hasta formar una masa homogénea. De esa masa se forman bolitas a las que se les hace un pequeño hueco con el dedo en la base, y se hornean hasta que estén doradas. La corteza queda firme y crujiente por fuera, mientras que el interior es esponjoso y chicloso. Se sirve como merienda o acompañamiento de café, y es considerado uno de los horneados más representativos de la gastronomía cruceña..</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Cuñapé" data-desc="Panecillo de almidón de yuca y queso, crujiente por fuera y suave por dentro.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/sonso.png" class="card-img-top" alt="Sonso" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Sonso</h5><p class="card-text">El sonso de yuca es un horneado tradicional de Santa Cruz, Bolivia, elaborado a base de yuca (mandioca) y queso criollo. Se prepara hirviendo la yuca hasta que esté blanda, machacándola en un tacú (mortero de madera) y mezclándola con queso rallado, mantequilla, leche y sal hasta formar una masa homogénea. Puede cocinarse al horno, a la brasa ensartado en palos de pacumuto, o en sartén. Tiene una textura suave y esponjosa por dentro y una costra dorada por fuera. Es un clásico del "café de la siesta" cruceño y se consume acompañado de café, chocolate o té. Desde el año 2002 se celebra anualmente un Festival del Sonso en Santa Cruz.</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Sonso" data-desc="Masa de yuca y queso asada al palo o a la parrilla; ideal con café.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/masaco.png" class="card-img-top" alt="Masaco" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Masaco</h5><p class="card-text">El masaco es un horneado tradicional de Santa Cruz, Bolivia, de origen guaraní camba, elaborado a base de yuca o plátano machacados con charque, queso o chicharrón de cerdo. Su nombre proviene de la palabra "masa", ya que se trata de una masa formada al aplastar la yuca o el plátano cocido en un tacú (mortero de madera) hasta obtener una textura homogénea. Se prepara cocinando la yuca o el plátano hasta que esté blando, machacándolo en el tacú y mezclándolo con charque desmenuzado frito, queso rallado o chicharrón, aceite y sal al gusto. Se sirve en forma de pastelillo, caliente o frío, acompañado de café, chocolate o mocochinchi, y es un clásico del "café de la siesta" cruceño. Existen varias variantes: masaco de yuca con charque, masaco de plátano con queso, masaco de plátano con charque, e incluso con hígado frito y huevos.</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Masaco" data-desc="Yuca o plátano machacado con charque; acompañante típico del oriente boliviano.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/empanada de queso.pnj.webp" class="card-img-top" alt="Empanada de queso" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Empanada de queso</h5><p class="card-text">La empanada de queso, también llamada pastel de queso, es un horneado o frito tradicional de la repostería boliviana, muy popular en Santa Cruz. Se prepara con una masa de harina de trigo, manteca, azúcar, sal, polvo de hornear, huevo y leche, que se estira en forma ovalada. El relleno consiste en queso criollo rallado (seco y salado, tipo Holanda o menonita) mezclado con claras de huevo batidas a punto de nieve, lo que le da una textura cremosa y firme al mismo tiempo. Se cierra, se pinta con huevo batido y se hornea hasta dorar, o se fríe en aceite. Se suele espolvorear con azúcar impalpable. Es un clásico del desayuno y del "café de la siesta" cruceño, y se consume en todo Bolivia como merienda o acompañamiento de café</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Empanada de queso" data-desc="Empanada de queso horneada, espolvoreada con azúcar. Se come a media mañana.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/arroz-con-queso-boliviano.png" class="card-img-top" alt="Arroz con queso" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Arroz con queso</h5><p class="card-text">El arroz con queso y cebollita verde es un acompañamiento tradicional de Santa Cruz, Bolivia, muy popular como guarnición de churrascos, parrilladas y otros platos de carne. Se prepara cocinando el arroz de grano corto en agua con aceite y sal hasta que esté húmedo pero no seco, luego se le añade leche caliente y queso chaqueño o menonita cortado en láminas o rallado, y se bate hasta que el queso se derrita y estire, logrando una textura cremosa similar a la de una macarronada. Al final se espolvorea cebollita verde (cebollín) picada fina, que le da frescura y color. La consistencia debe ser suave y cremosa, nunca seca, y se sirve caliente como guarnición</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Arroz con queso" data-desc="Arroz blanco con queso derretido, simple y reconfortante. Se sirve con carne asada.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+        <div class="col"><div class="card shadow-sm h-100">
+          <img src="img/pacu-a-la-parrilla.png" class="card-img-top" alt="Pacú a la parrilla" loading="lazy">
+          <div class="card-body d-flex flex-column"><h5 class="card-title">Pacú a la parrilla</h5><p class="card-text">El pacú a la parrilla es un plato tradicional de Santa Cruz, Bolivia, elaborado con el pez pacú, una especie de gran tamaño que habita los ríos amazónicos como el Mamoré, el Beni y el Pilcomayo. Se prepara limpiando el pescado entero, salándolo por dentro y por fuera, y a veces se le hace un corte en el lomo para que se cocine de forma uniforme. Se asa directamente sobre brasas de leña o carbón, volteándolo con cuidado hasta que la piel quede dorada y crujiente y la carne esté suelta. La carne del pacú es blanca, firme y de sabor delicado, similar a la del pollo. Se sirve caliente, generalmente con arroz, yuca frita o plátano maduro, y se acompaña de llajua o una salsa de tomate y cebolla. Es un plato típico de las zonas ribereñas y de los festivales del oriente boliviano, especialmente durante la época de veda del río.</p>
+          <div class="d-flex justify-content-between align-items-center mt-auto">
+            <div class="btn-group"><button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#info" data-plato="Pacú a la parrilla" data-desc="Pescado de río asado a la parrilla, acompañado de yuca cocida y ensalada.">Ver</button><button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button></div>
+            <small class="text-body-secondary">Santa Cruz</small></div></div></div></div>
+    </div></div></div>
+</main>
+<div class="modal fade" id="info" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="mTitulo"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+  <div class="modal-body" id="mDesc"></div></div></div></div>
+<footer class="text-body-secondary py-5"><div class="container">
+  <p class="float-end mb-1"><a href="#">Volver arriba</a></p>
+  <p class="mb-1">Sabores de Santa Cruz &copy; 2026 · Basado en el ejemplo Album de Bootstrap v5.3</p>
+</div></footer>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('info').addEventListener('show.bs.modal',e=>{
+  document.getElementById('mTitulo').textContent=e.relatedTarget.dataset.plato;
+  document.getElementById('mDesc').textContent=e.relatedTarget.dataset.desc;});
+</script>
+</body></html>

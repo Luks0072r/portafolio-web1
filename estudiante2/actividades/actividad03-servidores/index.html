@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servidores de base de datos · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .flujo { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .6rem; align-items: center; margin: 1.2rem 0; }
+    .flujo .nodo { padding: 1rem; border: 1px solid var(--linea); border-radius: .9rem; background: rgba(16,22,37,.9); text-align: center; }
+    .flujo .nodo b { display: block; color: var(--verde); font-family: var(--titulo); font-size: .95rem; margin-bottom: .25rem; }
+    .flujo .nodo span { color: var(--suave); font-size: .84rem; }
+    .flujo .flecha { color: var(--violeta); font-size: 1.3rem; }
+    .acid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem; margin: 1.2rem 0; }
+    .acid article { padding: 1rem; border: 1px solid rgba(176,108,255,.35); border-radius: .9rem; background: rgba(176,108,255,.06); }
+    .acid b { color: var(--violeta); font-family: var(--titulo); font-size: 1.3rem; }
+    .acid h3 { margin: .2rem 0 .4rem; }
+    @media (max-width: 720px) {
+      .flujo { grid-template-columns: 1fr; }
+      .flujo .flecha { transform: rotate(90deg); justify-self: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>03</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-3">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 1</span>
+        <span class="pill violeta">Documento</span>
+        <span class="pill ambar">24 ago 2026</span>
+      </div>
+      <h1>Servidores de <span>base de datos</span></h1>
+      <p class="lead">Qué es un servidor de base de datos, cómo se comunica con las aplicaciones, qué protocolos usa y cómo se instala MySQL Server paso a paso.</p>
+    </header>
+
+    <h2>¿Qué es un servidor de base de datos?</h2>
+    <p>Es un programa que se ejecuta en un equipo y se dedica a <strong>almacenar, organizar y entregar datos</strong> a otros programas que se conectan a él. No se usa directamente desde el navegador: la aplicación web actúa como cliente y le envía consultas SQL.</p>
+
+    <div class="flujo" aria-label="Modelo cliente-servidor">
+      <div class="nodo"><b>Navegador</b><span>El usuario pide una página</span></div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="nodo"><b>Aplicación web</b><span>PHP, Node.js o Python</span></div>
+      <span class="flecha" aria-hidden="true">→</span>
+      <div class="nodo"><b>Servidor de BD</b><span>MySQL, PostgreSQL, SQL Server</span></div>
+    </div>
+
+    <p>La aplicación abre una conexión, envía una consulta y recibe los resultados. El servidor controla quién puede leer o escribir, mantiene los datos consistentes y guarda todo en disco.</p>
+
+    <h2>Protocolos de comunicación</h2>
+    <table class="tabla">
+      <thead><tr><th>Protocolo</th><th>¿Qué hace?</th><th>Dónde se usa</th></tr></thead>
+      <tbody>
+        <tr><td><code>TCP/IP</code></td><td>Transporta los paquetes entre el cliente y el servidor en la red.</td><td>Base de casi todas las conexiones</td></tr>
+        <tr><td><code>ODBC</code></td><td>Interfaz estándar para que cualquier aplicación acceda a distintas bases de datos.</td><td>Windows, Excel, sistemas de escritorio</td></tr>
+        <tr><td><code>JDBC</code></td><td>Equivalente a ODBC, pero para programas escritos en Java.</td><td>Aplicaciones Java y servidores de aplicaciones</td></tr>
+        <tr><td><code>TDS</code></td><td>Protocolo propietario de Microsoft para hablar con SQL Server.</td><td>SQL Server y Azure SQL</td></tr>
+        <tr><td><code>MySQL Protocol</code></td><td>Protocolo propio de MySQL y MariaDB sobre el puerto 3306.</td><td>MySQL, MariaDB, PHP</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Propiedades ACID</h2>
+    <p>Una transacción es un conjunto de operaciones que debe cumplirse completo o no cumplirse. ACID describe las cuatro garantías que protegen esos datos.</p>
+
+    <div class="acid">
+      <article><b>A</b><h3>Atomicidad</h3><p>Todo o nada: si falla una parte de la transacción, se deshace completa.</p></article>
+      <article><b>C</b><h3>Consistencia</h3><p>Los datos pasan de un estado válido a otro, respetando las reglas.</p></article>
+      <article><b>I</b><h3>Aislamiento</h3><p>Una transacción no ve los cambios a medio hacer de otra.</p></article>
+      <article><b>D</b><h3>Durabilidad</h3><p>Una vez confirmado el cambio, queda guardado aunque se corte la luz.</p></article>
+    </div>
+
+    <h2>Gestores más usados</h2>
+    <table class="tabla">
+      <thead><tr><th>Gestor</th><th>Licencia</th><th>Punto fuerte</th></tr></thead>
+      <tbody>
+        <tr><td>MySQL</td><td>GPL / comercial</td><td>Popular, rápido y muy documentado</td></tr>
+        <tr><td>MariaDB</td><td>GPL</td><td>Compatible con MySQL y de código abierto</td></tr>
+        <tr><td>PostgreSQL</td><td>Libre</td><td>Consultas avanzadas y gran integridad</td></tr>
+        <tr><td>SQL Server</td><td>Comercial</td><td>Integración con el ecosistema Microsoft</td></tr>
+        <tr><td>Oracle Database</td><td>Comercial</td><td>Grandes empresas y cargas críticas</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Instalar MySQL Server</h2>
+    <p>Estos son los pasos generales que se siguieron en la práctica:</p>
+    <ol class="lista">
+      <li>Descargar el instalador <strong>MySQL Community Server</strong> desde el sitio oficial.</li>
+      <li>Elegir la instalación <em>Developer Default</em> e incluir MySQL Workbench.</li>
+      <li>Definir la contraseña del usuario <code>root</code> y guardarla en un lugar seguro.</li>
+      <li>Dejar el puerto <code>3306</code> y el servicio iniciando con Windows.</li>
+      <li>Comprobar la conexión desde la terminal.</li>
+    </ol>
+
+    <pre class="codigo"><code>mysql --version
+mysql -u root -p
+CREATE DATABASE portafolio_web1;
+USE portafolio_web1;
+CREATE TABLE actividades (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(120) NOT NULL,
+  unidad TINYINT NOT NULL,
+  fecha DATE
+);
+SHOW TABLES;</code></pre>
+
+    <div class="aviso">
+      <strong>Idea clave:</strong> el servidor de base de datos no guarda páginas: guarda <em>datos</em>. La aplicación web se encarga de convertirlos en HTML para que el navegador los muestre.
+    </div>
+
+    <footer class="pie">Actividad 03 · Servidores de base de datos · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>

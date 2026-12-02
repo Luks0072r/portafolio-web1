@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Perfil de GitHub de enriquenova21">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#fondo)"/>
+  <rect x="0" y="0" width="800" height="72" fill="#161b22"/>
+  <text x="45" y="45" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-weight="700" font-size="24">GitHub</text>
+  <text x="755" y="45" text-anchor="end" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="16">github.com</text>
+  <circle cx="150" cy="205" r="70" fill="#00ff9d" fill-opacity=".12" stroke="#00ff9d" stroke-width="3"/>
+  <text x="150" y="220" text-anchor="middle" fill="#00ff9d" font-family="Segoe UI, sans-serif" font-weight="700" font-size="42">GH</text>
+  <text x="255" y="175" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-weight="700" font-size="36">Enrique Rodríguez</text>
+  <text x="255" y="208" fill="#a8b8cd" font-family="Segoe UI, sans-serif" font-size="21">@enriquenova21</text>
+  <text x="255" y="248" fill="#a8b8cd" font-family="Segoe UI, sans-serif" font-size="17">Estudiante de Ingeniería de Sistemas · Univalle</text>
+  <g transform="translate(255 285)">
+    <rect width="150" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="75" y="29" text-anchor="middle" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="16">Repositorios</text>
+    <rect x="165" width="150" height="46" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="240" y="29" text-anchor="middle" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="16">Proyectos</text>
+  </g>
+  <g transform="translate(45 385)">
+    <rect width="710" height="70" rx="10" fill="#161b22" stroke="#30363d"/>
+    <circle cx="35" cy="35" r="8" fill="#00ff9d"/>
+    <text x="60" y="41" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="18">guia-git-github</text>
+    <text x="680" y="41" text-anchor="end" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="15">HTML · CSS · JavaScript</text>
+  </g>
+  <text x="45" y="480" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="14">Captura de referencia del perfil · Actividad 13 · 2026</text>
+</svg>

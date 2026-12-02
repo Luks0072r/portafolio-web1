@@ -1,0 +1,12 @@
+:root{--verde:#2f5d50;--crema:#f6f3ee;--tinta:#1d2b27}
+body{background:var(--crema);color:var(--tinta);font-family:Georgia,serif}
+h1,h2,h3,.navbar-brand{font-family:"Trebuchet MS",sans-serif}
+.navbar{background:var(--verde)}
+.navbar .nav-link{color:#e8efe9}
+.navbar .nav-link.active{color:#fff;border-bottom:2px solid #fff}
+.foto{width:220px;height:220px;object-fit:cover;border-radius:50%;border:4px solid var(--verde);transition:.3s}
+.oscuro{background:#16201d;color:#e8efe9}
+.destacado{background:var(--verde)!important;color:#fff!important}
+.oculto{display:none}
+.timeline td:first-child{white-space:nowrap;font-weight:bold}
+footer{border-top:1px solid #cfd8d3}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netacad: JavaScript Essentials 1 · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .panel-nota { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; padding: 1.3rem; border: 1px solid rgba(0,255,157,.4); border-radius: 1rem; background: linear-gradient(150deg, rgba(0,255,157,.1), rgba(8,11,20,.7)); margin: 1.2rem 0; }
+    .nota-grande { display: grid; place-items: center; width: 7rem; height: 7rem; border-radius: 50%; border: 4px solid var(--verde); color: var(--verde); font-family: var(--titulo); font-size: 1.9rem; box-shadow: 0 0 30px rgba(0,255,157,.25); }
+    .modulos { display: grid; gap: .8rem; margin: 1.2rem 0; }
+    .modulo { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: .8rem; align-items: center; }
+    .modulo .nombre { color: var(--texto); font-size: .94rem; }
+    .modulo .riel { height: .6rem; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .modulo .relleno { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--verde), var(--violeta)); }
+    .modulo .porc { color: var(--verde); font-family: var(--mono); font-size: .82rem; }
+    .quiz { padding: 1.3rem; border: 1px solid var(--linea); border-radius: 1rem; background: rgba(16,22,37,.7); }
+    .quiz fieldset { border: 0; padding: 0; margin: 0 0 1.1rem; }
+    .quiz legend { color: var(--texto); font-weight: 600; margin-bottom: .55rem; }
+    .quiz label { display: block; margin: .3rem 0; padding: .45rem .6rem; border: 1px solid rgba(168,184,205,.22); border-radius: .45rem; color: var(--suave); cursor: pointer; }
+    .quiz label:hover { border-color: var(--verde); }
+    .quiz input { margin-right: .45rem; accent-color: var(--verde); }
+    .quiz .ok { color: #7cf5c4; }
+    .quiz .mal { color: #ff9eb2; }
+    #puntaje { margin-top: .8rem; font-family: var(--mono); color: var(--verde); }
+    @media (max-width: 560px) {
+      .panel-nota { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .modulo { grid-template-columns: 4.5rem 1fr auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>12</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-12">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 4</span>
+        <span class="pill violeta">Evidencia</span>
+        <span class="pill ambar">29 oct 2026</span>
+      </div>
+      <h1>JavaScript <span>Essentials 1</span></h1>
+      <p class="lead">Avance del curso de Cisco Networking Academy: variables, tipos de datos, operadores y conversiones. El examen del módulo 2 se aprobó con 75 %.</p>
+    </header>
+
+    <div class="panel-nota">
+      <div class="nota-grande">75 %</div>
+      <div>
+        <h2 style="margin-top:0">Examen del módulo 2</h2>
+        <p style="margin-bottom:.3rem">Tema: variables, tipos de datos y conversiones.</p>
+        <p style="margin:0"><strong>Resultado:</strong> aprobado. El curso avanza con las prácticas y los laboratorios del módulo 3.</p>
+      </div>
+    </div>
+
+    <h2>Avance del curso</h2>
+    <div class="modulos">
+      <div class="modulo"><span class="nombre">Módulo 1</span><span class="riel"><span class="relleno" style="width:92%"></span></span><span class="porc">92 %</span></div>
+      <div class="modulo"><span class="nombre">Módulo 2</span><span class="riel"><span class="relleno" style="width:75%"></span></span><span class="porc">75 %</span></div>
+      <div class="modulo"><span class="nombre">Módulo 3</span><span class="riel"><span class="relleno" style="width:40%"></span></span><span class="porc">40 %</span></div>
+      <div class="modulo"><span class="nombre">Módulo 4</span><span class="riel"><span class="relleno" style="width:10%"></span></span><span class="porc">10 %</span></div>
+      <div class="modulo"><span class="nombre">Módulo 5</span><span class="riel"><span class="relleno" style="width:0%"></span></span><span class="porc">—</span></div>
+      <div class="modulo"><span class="nombre">Módulo 6</span><span class="riel"><span class="relleno" style="width:0%"></span></span><span class="porc">—</span></div>
+    </div>
+
+    <h2>Lo que se practicó</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Variables</h3>
+        <p><code>let</code> y <code>const</code> guardan valores con nombre. Se practicó cuándo conviene usar cada una.</p>
+      </article>
+      <article class="card">
+        <h3>Tipos de datos</h3>
+        <p>Números, cadenas, booleanos, <code>null</code> y <code>undefined</code>. Cada uno se comporta distinto en las operaciones.</p>
+      </article>
+      <article class="card">
+        <h3>Conversiones</h3>
+        <p><code>Number()</code>, <code>String()</code> y <code>Boolean()</code> convierten valores de forma explícita.</p>
+      </article>
+      <article class="card">
+        <h3>Operadores</h3>
+        <p>Aritméticos, de comparación y lógicos. Se vio por qué <code>==</code> y <code>===</code> no son lo mismo.</p>
+      </article>
+    </div>
+
+    <h2>Un fragmento del curso</h2>
+    <pre class="codigo"><code>const nombre = "Enrique";
+let edad = 18;
+let aprobado = true;
+
+console.log(typeof nombre);   // "string"
+console.log(typeof edad);     // "number"
+console.log(edad + 2);        // 20
+console.log("2" + 2);         // "22"  (concatenación)
+console.log(Number("2") + 2); // 4     (conversión)</code></pre>
+
+    <h2>Cuestionario de repaso</h2>
+    <p>Responde las tres preguntas y comprueba tu resultado. Son del estilo de las que aparecen en el curso.</p>
+
+    <form class="quiz" id="quiz">
+      <fieldset>
+        <legend>1. ¿Cuál de estos nombres de variable es válido?</legend>
+        <label><input type="radio" name="p1" value="a"> 2nombre</label>
+        <label><input type="radio" name="p1" value="b"> nombre_completo</label>
+        <label><input type="radio" name="p1" value="c"> nombre-completo</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. ¿Qué devuelve <code>typeof 42</code>?</legend>
+        <label><input type="radio" name="p2" value="a"> "int"</label>
+        <label><input type="radio" name="p2" value="b"> "number"</label>
+        <label><input type="radio" name="p2" value="c"> "string"</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. ¿Cuál es el resultado de <code>"5" + 3</code>?</legend>
+        <label><input type="radio" name="p3" value="a"> 8</label>
+        <label><input type="radio" name="p3" value="b"> "53"</label>
+        <label><input type="radio" name="p3" value="c"> NaN</label>
+      </fieldset>
+      <button class="boton" type="submit">Corregir</button>
+      <button class="boton secundario" type="reset">Limpiar</button>
+      <p id="puntaje" aria-live="polite"></p>
+    </form>
+
+    <div class="aviso">
+      <strong>Para recordar:</strong> el operador <code>+</code> suma números, pero si uno de los valores es texto, concatena. Por eso conviene revisar el tipo antes de operar.
+    </div>
+
+    <footer class="pie">Actividad 12 · Netacad: JavaScript Essentials 1 · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("quiz");
+      var salida = document.getElementById("puntaje");
+      var correctas = { p1: "b", p2: "b", p3: "b" };
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var puntos = 0;
+        Object.keys(correctas).forEach(function (clave) {
+          var marcado = form.querySelector('input[name="' + clave + '"]:checked');
+          if (marcado && marcado.value === correctas[clave]) puntos++;
+        });
+        salida.textContent = "Resultado: " + puntos + " de 3 respuestas correctas.";
+        salida.className = puntos === 3 ? "ok" : "mal";
+      });
+
+      form.addEventListener("reset", function () { salida.textContent = ""; salida.className = ""; });
+    })();
+  </script>
+</body>
+</html>

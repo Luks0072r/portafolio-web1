@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyectos | Ana Rojas</title>
+<link href="../../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/estilos.css" rel="stylesheet"></head>
+<body data-page="proyectos">
+<nav class="navbar navbar-expand-md"><div class="container">
+<a class="navbar-brand text-white" href="index.html">Ana Rojas</a>
+<button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Datos personales</a></li><li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li><li class="nav-item"><a class="nav-link" href="experiencia.html">Experiencia</a></li><li class="nav-item"><a class="nav-link" href="formacion.html">Formación</a></li><li class="nav-item"><a class="nav-link active" href="proyectos.html">Proyectos</a></li><li class="nav-item"><a class="nav-link" href="referencias.html">Referencias</a></li></ul></div></div></nav>
+<main class="container py-5">
+<h1>Proyectos</h1>
+<div class="row g-3" id="lista-proyectos">
+<div class="col-md-4"><div class="card h-100"><img src="img/foto.svg" class="card-img-top" alt="Proyecto 1"><div class="card-body"><h5 class="card-title">Tienda en línea</h5><p class="card-text">Catálogo con carrito.</p><button class="btn btn-sm btn-danger" onclick="eliminarPadre(this,'.col-md-4')">Eliminar</button></div></div></div>
+<div class="col-md-4"><div class="card h-100"><img src="img/foto.svg" class="card-img-top" alt="Proyecto 2"><div class="card-body"><h5 class="card-title">Agenda web</h5><p class="card-text">Control de tareas.</p><button class="btn btn-sm btn-danger" onclick="eliminarPadre(this,'.col-md-4')">Eliminar</button></div></div></div></div>
+<form id="form-proy" class="row g-2 mt-4"><div class="col-md-4"><input name="nombre" class="form-control" placeholder="Nombre" required></div>
+<div class="col-md-5"><input name="descripcion" class="form-control" placeholder="Descripción" required></div>
+<div class="col-md-3"><button class="btn btn-success w-100">Agregar proyecto</button></div></form></main>
+<footer class="text-center py-3 small">© 2026 Ana Rojas · Santa Cruz, Bolivia</footer>
+<script src="../../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script></body></html>

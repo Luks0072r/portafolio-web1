@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alternativas a Git y GitHub · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .familias { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .familia { padding: 1.2rem; border-radius: 1rem; border: 1px solid var(--linea); background: linear-gradient(155deg, rgba(0,255,157,.08), rgba(8,11,20,.7)); }
+    .familia.central { border-color: rgba(255,189,62,.4); background: linear-gradient(155deg, rgba(255,189,62,.08), rgba(8,11,20,.7)); }
+    .familia h3 { margin-top: 0; }
+    .ficha { margin: 1.1rem 0; padding: 1.2rem 1.3rem; border: 1px solid var(--linea); border-radius: 1rem; background: rgba(16,22,37,.72); }
+    .ficha > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+    .ficha h3 { margin: 0; font-size: 1.28rem; }
+    .ficha h3 span { color: var(--verde); }
+    .ficha .meta { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .ficha .meta span { padding: .16rem .5rem; border: 1px solid rgba(168,184,205,.3); border-radius: 999px; color: var(--suave); font-family: var(--mono); font-size: .72rem; }
+    .ficha p { margin: .4rem 0 .7rem; }
+    .ficha .columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .8rem; }
+    .ficha .columnas div { padding: .7rem .8rem; border-radius: .6rem; background: rgba(5,7,13,.55); }
+    .ficha .columnas h4 { margin: 0 0 .35rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+    .ficha .pros h4 { color: #7cf5c4; }
+    .ficha .contras h4 { color: #ff9eb2; }
+    .ficha ul { margin: 0; padding-left: 1.05rem; color: var(--suave); font-size: .9rem; }
+    .ficha li { margin-bottom: .25rem; }
+    .tabla-compacta th, .tabla-compacta td { padding: .55rem .6rem; font-size: .88rem; }
+    .figuras { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .9rem; margin-top: 1rem; }
+    .figuras figure { margin: 0; border: 1px solid var(--linea); border-radius: .9rem; overflow: hidden; background: #05070d; }
+    .figuras img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .figuras figcaption { padding: .5rem .7rem; color: var(--suave); font-size: .8rem; }
+    details.referencias { margin-top: 1.2rem; padding: .8rem 1rem; border: 1px solid var(--linea); border-radius: .7rem; background: rgba(5,7,13,.5); }
+    details.referencias summary { color: var(--verde); cursor: pointer; font-weight: 600; }
+    details.referencias li { margin-bottom: .35rem; font-size: .88rem; color: var(--suave); word-break: break-word; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>16</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-16">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 5</span>
+        <span class="pill violeta">Documento</span>
+        <span class="pill ambar">30 nov 2026</span>
+      </div>
+      <h1>Alternativas a Git y <span>GitHub</span></h1>
+      <p class="lead">Git y GitHub son los más conocidos, pero no los únicos. Esta investigación compara doce herramientas de control de versiones y plataformas de alojamiento, con sus ventajas, desventajas y cuándo conviene cada una.</p>
+      <div class="botonera">
+        <a class="boton" href="docs/alternativas-git-github.docx" download><i>↓</i> Descargar documento</a>
+        <a class="boton secundario" href="#figuras">Ver figuras</a>
+      </div>
+    </header>
+
+    <h2>Dos formas de guardar el historial</h2>
+    <p>Un sistema de control de versiones registra los cambios de un proyecto para recuperar versiones anteriores, comparar modificaciones y coordinar el trabajo de varias personas.</p>
+
+    <div class="familias">
+      <article class="familia">
+        <h3>Distribuidos</h3>
+        <p>Cada persona tiene una copia completa del historial. Se puede trabajar sin conexión y sincronizar después.</p>
+        <p><strong>Ejemplos:</strong> Git, Mercurial, Bazaar, Fossil.</p>
+      </article>
+      <article class="familia central">
+        <h3>Centralizados</h3>
+        <p>El historial vive en un servidor único. Cada usuario obtiene una copia de trabajo y consulta al servidor.</p>
+        <p><strong>Ejemplos:</strong> SVN, Perforce, TFVC.</p>
+      </article>
+    </div>
+
+    <h2>Sistemas distribuidos</h2>
+
+    <article class="ficha">
+      <header>
+        <h3>Mercurial <span>· hg</span></h3>
+        <div class="meta"><span>2005</span><span>Python</span><span>GPL</span><span>distribuido</span></div>
+      </header>
+      <p>Sistema distribuido, gratuito y de código abierto. Cada repositorio contiene todo el historial y se maneja desde la línea de comandos con <code>hg</code>.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Comandos uniformes y curva de aprendizaje baja.</li><li>Trabajo sin conexión y buen rendimiento.</li><li>Evita reescribir cambios ya publicados.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Comunidad y ecosistema menores que Git.</li><li>Bitbucket dejó de soportarlo en 2020.</li><li>Menos integraciones con servicios modernos.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Bazaar <span>· bzr</span></h3>
+        <div class="meta"><span>2005</span><span>Canonical</span><span>GPL</span><span>distribuido</span></div>
+      </header>
+      <p>Creado por Canonical, permite flujos distribuidos y también centralizados. Su desarrollo original está detenido; la comunidad continúa el proyecto como <strong>Breezy</strong> (<code>brz</code>).</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Flexibilidad para trabajar de las dos formas.</li><li>Sigue los renombrados de archivos y carpetas.</li><li>Breezy mantiene compatibilidad y añade Git.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Proyecto original prácticamente abandonado.</li><li>Rendimiento inferior en repositorios grandes.</li><li>Pocos servicios de alojamiento lo soportan.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Fossil</h3>
+        <div class="meta"><span>2006</span><span>D. Richard Hipp</span><span>BSD</span><span>distribuido</span></div>
+      </header>
+      <p>Creado por el autor de SQLite. Además del control de versiones, integra gestor de errores, wiki, foro, notas técnicas e interfaz web en un solo ejecutable.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Un solo ejecutable sin dependencias.</li><li>Repositorio en un único archivo SQLite.</li><li>Todo en uno y fácil de respaldar.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Comunidad pequeña y pocas integraciones.</li><li>No ofrece rebase por diseño.</li><li>Rendimiento menor con repositorios enormes.</li></ul></div>
+      </div>
+    </article>
+
+    <h2>Sistemas centralizados</h2>
+
+    <article class="ficha">
+      <header>
+        <h3>Subversion <span>· SVN</span></h3>
+        <div class="meta"><span>2000</span><span>Apache</span><span>Apache 2.0</span><span>centralizado</span></div>
+      </header>
+      <p>Mantiene todo el historial en un servidor central. Los usuarios obtienen una copia de trabajo y confirman cambios contra ese repositorio único.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Modelo sencillo y un historial lineal.</li><li>Buen manejo de archivos binarios grandes.</li><li>Permisos detallados por carpeta.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Sin conexión no se puede confirmar ni consultar.</li><li>El servidor es un punto único de fallo.</li><li>Fusionar ramas es menos cómodo que en Git.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Perforce <span>· Helix Core</span></h3>
+        <div class="meta"><span>comercial</span><span>centralizado</span><span>binarios</span></div>
+      </header>
+      <p>Sistema comercial pensado para organizaciones con repositorios enormes y muchos archivos binarios: videojuegos, diseño de hardware y simulación.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Escala a terabytes y millones de archivos.</li><li>Bloqueo exclusivo y permisos granulares.</li><li>Integración con motores de juego y CI.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Costo alto para equipos grandes.</li><li>Requiere administración especializada.</li><li>Comunidad abierta reducida.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Team Foundation Version Control <span>· TFVC</span></h3>
+        <div class="meta"><span>Microsoft</span><span>Azure DevOps</span><span>centralizado</span><span>heredado</span></div>
+      </header>
+      <p>Sistema centralizado de Microsoft incluido en Azure DevOps. Se integra con Visual Studio; Microsoft recomienda Git para proyectos nuevos.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Integración total con Visual Studio.</li><li>Cada cambio se asocia a tareas y errores.</li><li>Permite descargar solo las carpetas necesarias.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Ligado al ecosistema de Microsoft.</li><li>Necesita conexión permanente al servidor.</li><li>Modelo de ramas menos flexible que Git.</li></ul></div>
+      </div>
+    </article>
+
+    <h2>Plataformas en la nube</h2>
+
+    <article class="ficha">
+      <header>
+        <h3>GitLab.com</h3>
+        <div class="meta"><span>GitLab Inc.</span><span>nube</span><span>CI/CD</span><span>plan free</span></div>
+      </header>
+      <p>Reúne repositorios Git, gestión de proyectos, integración y entrega continuas y herramientas de seguridad en una sola aplicación.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>CI/CD incluido desde el primer día.</li><li>Plan gratuito para proyectos públicos y privados.</li><li>Se puede migrar a una instalación propia.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Interfaz extensa para quienes empiezan.</li><li>El plan gratuito limita almacenamiento y pipelines.</li><li>Comunidad menor que la de GitHub.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Bitbucket Cloud</h3>
+        <div class="meta"><span>Atlassian</span><span>nube</span><span>solo Git</span></div>
+      </header>
+      <p>Servicio de Atlassian, la empresa de Jira y Trello. Aloja repositorios Git y se integra de forma nativa con el resto de sus productos. Retiró Mercurial en 2020.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Integración nativa con Jira y Confluence.</li><li>Repositorios privados gratuitos para equipos pequeños.</li><li>Pipelines de CI/CD incorporados.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Menos visibilidad de proyectos abiertos.</li><li>Límite de usuarios y minutos en el plan gratuito.</li><li>Su valor depende de usar el ecosistema Atlassian.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Codeberg</h3>
+        <div class="meta"><span>Codeberg e. V.</span><span>sin fines de lucro</span><span>Forgejo</span></div>
+      </header>
+      <p>Plataforma gestionada por una asociación alemana sin fines de lucro. Funciona con Forgejo y está orientada al software libre y al contenido abierto.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Sin publicidad ni venta de datos.</li><li>Gratuita para proyectos libres.</li><li>Se puede migrar a una instancia propia de Forgejo.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>No está pensada para código privado comercial.</li><li>Menos recursos y funciones que las comerciales.</li><li>Comunidad y visibilidad más pequeñas.</li></ul></div>
+      </div>
+    </article>
+
+    <h2>Plataformas autoalojadas</h2>
+
+    <article class="ficha">
+      <header>
+        <h3>Gitea</h3>
+        <div class="meta"><span>2016</span><span>Go</span><span>MIT</span><span>autoalojada</span></div>
+      </header>
+      <p>Servicio ligero y de código abierto para instalar en un servidor propio. Nació como bifurcación de Gogs y ofrece una experiencia parecida a GitHub.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Muy ligero y fácil de desplegar.</li><li>Un solo binario o imagen de Docker.</li><li>Los datos quedan en la organización.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>La organización administra respaldos y seguridad.</li><li>Menos funciones empresariales que GitLab.</li><li>Su gobernanza generó la bifurcación Forgejo.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>Forgejo</h3>
+        <div class="meta"><span>2022</span><span>copyleft</span><span>autoalojada</span><span>comunidad</span></div>
+      </header>
+      <p>Bifurcación comunitaria de Gitea, administrada bajo Codeberg e. V. Ofrece repositorios, incidencias, revisión de código y automatización con gobernanza abierta.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Gobernanza comunitaria y licencia copyleft.</li><li>Ligero y con versiones LTS.</li><li>Es la base sobre la que funciona Codeberg.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Proyecto más joven y con menos documentación.</li><li>Algunas herramientas de Gitea dejan de ser compatibles.</li><li>La federación todavía está en desarrollo.</li></ul></div>
+      </div>
+    </article>
+
+    <article class="ficha">
+      <header>
+        <h3>GitLab Community Edition <span>· CE</span></h3>
+        <div class="meta"><span>gratuita</span><span>autoalojada</span><span>DevOps</span><span>4 GB RAM</span></div>
+      </header>
+      <p>Edición gratuita y de código abierto de GitLab para instalar en servidores propios. Incluye repositorios, merge requests, incidencias y CI/CD.</p>
+      <div class="columnas">
+        <div class="pros"><h4>A favor</h4><ul><li>Sin costo de licencia por usuario.</li><li>Plataforma completa de desarrollo y despliegue.</li><li>Misma base que GitLab.com.</li></ul></div>
+        <div class="contras"><h4>En contra</h4><ul><li>Consume muchos más recursos que Gitea o Forgejo.</li><li>Administración y actualizaciones complejas.</li><li>No incluye todas las funciones de pago.</li></ul></div>
+      </div>
+    </article>
+
+    <h2>Comparación general</h2>
+    <table class="tabla tabla-compacta">
+      <thead><tr><th>Herramienta</th><th>Tipo</th><th>Comando</th><th>Licencia / modelo</th></tr></thead>
+      <tbody>
+        <tr><td>Mercurial</td><td>Distribuido</td><td><code>hg</code></td><td>GPL</td></tr>
+        <tr><td>Bazaar / Breezy</td><td>Distribuido</td><td><code>bzr</code> / <code>brz</code></td><td>GPL</td></tr>
+        <tr><td>Fossil</td><td>Distribuido</td><td><code>fossil</code></td><td>BSD</td></tr>
+        <tr><td>Subversion</td><td>Centralizado</td><td><code>svn</code></td><td>Apache 2.0</td></tr>
+        <tr><td>Perforce</td><td>Centralizado</td><td><code>p4</code></td><td>Comercial</td></tr>
+        <tr><td>TFVC</td><td>Centralizado</td><td><code>tf</code></td><td>Comercial / Azure DevOps</td></tr>
+        <tr><td>GitLab.com</td><td>Nube</td><td><code>git</code></td><td>Plan gratuito y de pago</td></tr>
+        <tr><td>Bitbucket Cloud</td><td>Nube</td><td><code>git</code></td><td>Plan gratuito y de pago</td></tr>
+        <tr><td>Codeberg</td><td>Nube</td><td><code>git</code></td><td>Sin fines de lucro</td></tr>
+        <tr><td>Gitea</td><td>Autoalojada</td><td><code>git</code></td><td>MIT</td></tr>
+        <tr><td>Forgejo</td><td>Autoalojada</td><td><code>git</code></td><td>Copyleft</td></tr>
+        <tr><td>GitLab CE</td><td>Autoalojada</td><td><code>git</code></td><td>Gratuita / código abierto</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Conclusiones</h2>
+    <ul class="lista">
+      <li><strong>No existe una herramienta superior en todos los casos.</strong> Mercurial y Fossil ofrecen un modelo distribuido más simple que Git.</li>
+      <li><strong>Los centralizados siguen vigentes</strong> cuando se necesita un control estricto o se manejan archivos binarios muy grandes, como en videojuegos.</li>
+      <li><strong>GitLab y Bitbucket</strong> integran gestión de proyectos y automatización; <strong>Codeberg</strong> propone un modelo comunitario y sin publicidad.</li>
+      <li><strong>Gitea, Forgejo y GitLab CE</strong> permiten conservar el control de los datos, pero exigen administrar el servidor, los respaldos y la seguridad.</li>
+      <li>La elección depende del tamaño del equipo, del tipo de archivos, del presupuesto y de los recursos técnicos disponibles.</li>
+    </ul>
+
+    <div class="aviso">
+      <strong>Idea final:</strong> Git no es obligatorio por ley; se impuso por su ecosistema. Conocer las alternativas ayuda a elegir con criterio y a entender qué resuelve realmente un control de versiones.
+    </div>
+
+    <h2 id="figuras">Figuras del documento</h2>
+    <p>Capturas de los sitios oficiales y de algunos procesos de instalación incluidos en la investigación.</p>
+    <div class="figuras">
+      <figure><img src="img/figura-01-mercurial.png" alt="Sitio oficial de Mercurial"><figcaption>Figura 1 · Sitio oficial de Mercurial</figcaption></figure>
+      <figure><img src="img/figura-04-fossil.png" alt="Sitio oficial de Fossil"><figcaption>Figura 4 · Sitio oficial de Fossil</figcaption></figure>
+      <figure><img src="img/figura-06-subversion.png" alt="Sitio oficial de Subversion"><figcaption>Figura 6 · Sitio oficial de Subversion</figcaption></figure>
+      <figure><img src="img/figura-08-perforce.png" alt="Sitio oficial de Perforce"><figcaption>Figura 8 · Sitio oficial de Perforce</figcaption></figure>
+      <figure><img src="img/figura-10-gitlab.png" alt="Sitio oficial de GitLab"><figcaption>Figura 10 · Sitio oficial de GitLab.com</figcaption></figure>
+      <figure><img src="img/figura-12-bitbucket.png" alt="Sitio oficial de Bitbucket"><figcaption>Figura 12 · Sitio oficial de Bitbucket Cloud</figcaption></figure>
+      <figure><img src="img/figura-20-gitlab-ce.png" alt="Sitio oficial de GitLab CE"><figcaption>Figura 20 · Sitio oficial de GitLab CE</figcaption></figure>
+      <figure><img src="img/figura-21-gitlab-ce-instalacion.png" alt="Instalación de GitLab CE"><figcaption>Figura 21 · Instalación de GitLab CE</figcaption></figure>
+    </div>
+
+    <details class="referencias">
+      <summary>Referencias consultadas</summary>
+      <ul>
+        <li>Apache Software Foundation. (s. f.). <em>Apache Subversion</em>. https://subversion.apache.org/</li>
+        <li>Atlassian. (s. f.). <em>Bitbucket</em>. https://bitbucket.org/</li>
+        <li>Breezy. (s. f.). <em>Breezy: Friendly version control</em>. https://www.breezy-vcs.org/</li>
+        <li>Canonical. (s. f.). <em>Bazaar</em>. https://bazaar.canonical.com/</li>
+        <li>Codeberg e. V. (s. f.). <em>Codeberg</em>. https://codeberg.org/</li>
+        <li>Forgejo. (s. f.). <em>Forgejo</em>. https://forgejo.org/</li>
+        <li>Fossil. (s. f.). <em>Fossil</em>. https://fossil-scm.org/</li>
+        <li>Gitea. (s. f.). <em>Gitea</em>. https://about.gitea.com/</li>
+        <li>GitLab Inc. (s. f.). <em>GitLab</em>. https://about.gitlab.com/</li>
+        <li>Mercurial. (s. f.). <em>Mercurial SCM</em>. https://www.mercurial-scm.org/</li>
+        <li>Microsoft. (s. f.). <em>What is Team Foundation Version Control?</em>. https://learn.microsoft.com/azure/devops/repos/tfvc/what-is-tfvc</li>
+        <li>Perforce Software. (s. f.). <em>Helix Core</em>. https://www.perforce.com/products/helix-core</li>
+      </ul>
+    </details>
+
+    <footer class="pie">Actividad 16 · Alternativas a Git y GitHub · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>

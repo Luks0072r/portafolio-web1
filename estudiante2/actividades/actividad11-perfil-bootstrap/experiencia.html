@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiencia laboral | Ana Rojas</title>
+<link href="../../../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/estilos.css" rel="stylesheet"></head>
+<body data-page="experiencia">
+<nav class="navbar navbar-expand-md"><div class="container">
+<button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Datos personales</a></li><li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li><li class="nav-item"><a class="nav-link active" href="experiencia.html">Experiencia</a></li><li class="nav-item"><a class="nav-link" href="formacion.html">Formación</a></li><li class="nav-item"><a class="nav-link" href="proyectos.html">Proyectos</a></li><li class="nav-item"><a class="nav-link" href="referencias.html">Referencias</a></li></ul></div></div></nav>
+<main class="container py-5">
+<h1>Experiencia laboral</h1>
+<table id="tabla" class="table table-striped timeline"><thead class="table-success"><tr><th>Periodo</th><th>Cargo</th><th>Empresa</th><th></th></tr></thead>
+<tbody><tr><td>2024-2026</td><td>Desarrolladora Web</td><td>Tecno SRL</td><td><button class="btn btn-sm btn-outline-danger" onclick="eliminarPadre(this,'tr')">Quitar</button></td></tr>
+<tr><td>2022-2024</td><td>Soporte técnico</td><td>Redes SA</td><td><button class="btn btn-sm btn-outline-danger" onclick="eliminarPadre(this,'tr')">Quitar</button></td></tr></tbody></table>
+<h2 class="h5 mt-4">Agregar experiencia</h2>
+<form id="form-exp" class="row g-2"><div class="col-md-3"><input name="periodo" class="form-control" placeholder="Periodo" required></div>
+<div class="col-md-3"><input name="cargo" class="form-control" placeholder="Cargo" required></div>
+<div class="col-md-3"><input name="empresa" class="form-control" placeholder="Empresa" required></div>
+<div class="col-md-3"><button class="btn btn-success w-100">Agregar</button></div></form></main>
+<footer class="text-center py-3 small">© 2026 Ana Rojas · Santa Cruz, Bolivia</footer>
+<script src="../../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script></body></html>

@@ -1,0 +1,5 @@
+.hero{background:linear-gradient(180deg,#fff3d6,#fff);}
+.hero h1{color:#8a4b08;}
+.card{transition:transform .2s;}
+.card:hover{transform:translateY(-4px);}
+.navbar-brand strong{color:#ffc107;}

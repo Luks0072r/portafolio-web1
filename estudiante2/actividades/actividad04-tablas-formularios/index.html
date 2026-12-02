@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario dentro de una tabla · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .form-tabla { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; border-radius: .9rem; overflow: hidden; background: rgba(8,11,20,.6); }
+    .form-tabla caption { caption-side: top; text-align: left; color: var(--suave); padding-bottom: .6rem; }
+    .form-tabla th, .form-tabla td { padding: .75rem .9rem; border-bottom: 1px solid rgba(0,255,157,.16); text-align: left; vertical-align: middle; }
+    .form-tabla th { width: 30%; color: var(--texto); font-weight: 600; background: rgba(0,255,157,.04); }
+    .form-tabla tr:last-child th, .form-tabla tr:last-child td { border-bottom: 0; }
+    .form-tabla input[type="text"], .form-tabla input[type="password"], .form-tabla input[type="email"],
+    .form-tabla input[type="number"], .form-tabla input[type="date"], .form-tabla select {
+      width: 100%; padding: .55rem .7rem; border: 1px solid rgba(168,184,205,.35); border-radius: .45rem;
+      background: #05070d; color: var(--texto); font: inherit;
+    }
+    .form-tabla input:focus, .form-tabla select:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+    .form-tabla .opciones { display: flex; flex-wrap: wrap; gap: .9rem; color: var(--suave); }
+    .form-tabla .opciones label { display: inline-flex; align-items: center; gap: .35rem; }
+    .acciones-form { display: flex; flex-wrap: wrap; gap: .6rem; }
+    #resultado { margin-top: 1rem; }
+    #resultado .card { border-color: rgba(0,255,157,.45); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>04</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-4">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 2</span>
+        <span class="pill violeta">Sitio web</span>
+        <span class="pill ambar">11 sept 2026</span>
+      </div>
+      <h1>Formulario dentro de una <span>tabla</span></h1>
+      <p class="lead">Práctica de formularios HTML: cada campo ocupa una fila de la tabla, con su etiqueta a la izquierda y el control a la derecha.</p>
+    </header>
+
+    <h2>Registro de estudiante</h2>
+    <p>Completa los datos y pulsa <strong>Enviar</strong>. El formulario valida los campos obligatorios y muestra un resumen en pantalla, sin recargar la página.</p>
+
+    <form id="formulario" novalidate>
+      <table class="form-tabla">
+        <caption>Los campos marcados con * son obligatorios.</caption>
+        <tbody>
+          <tr>
+            <th scope="row"><label for="nombre">Nombre completo *</label></th>
+            <td><input type="text" id="nombre" name="nombre" placeholder="Enrique Leonel Rodríguez Farfán" required></td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="clave">Contraseña *</label></th>
+            <td><input type="password" id="clave" name="clave" minlength="8" placeholder="Mínimo 8 caracteres" required></td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="correo">Correo electrónico *</label></th>
+            <td><input type="email" id="correo" name="correo" placeholder="nombre@correo.com" required></td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="edad">Edad</label></th>
+            <td><input type="number" id="edad" name="edad" min="15" max="99" placeholder="18"></td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="fecha">Fecha de nacimiento</label></th>
+            <td><input type="date" id="fecha" name="fecha"></td>
+          </tr>
+          <tr>
+            <th scope="row">Sexo</th>
+            <td>
+              <div class="opciones">
+                <label><input type="radio" name="sexo" value="Femenino"> Femenino</label>
+                <label><input type="radio" name="sexo" value="Masculino"> Masculino</label>
+                <label><input type="radio" name="sexo" value="Prefiero no decirlo"> Prefiero no decirlo</label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="universidad">Universidad</label></th>
+            <td>
+              <select id="universidad" name="universidad">
+                <option value="">— Selecciona una opción —</option>
+                <option>Universidad del Valle (Univalle)</option>
+                <option>Universidad Autónoma Gabriel René Moreno</option>
+                <option>Universidad Católica Boliviana</option>
+                <option>Universidad Tecnológica Privada de Santa Cruz</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><label for="carrera">Carrera</label></th>
+            <td><input type="text" id="carrera" name="carrera" placeholder="Ingeniería de Sistemas"></td>
+          </tr>
+          <tr>
+            <th scope="row">Términos</th>
+            <td><label><input type="checkbox" id="terminos" name="terminos" required> Acepto los términos y condiciones *</label></td>
+          </tr>
+          <tr>
+            <th scope="row">Acciones</th>
+            <td>
+              <div class="acciones-form">
+                <button class="boton" type="submit">Enviar</button>
+                <button class="boton secundario" type="reset">Reset</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+
+    <h2>¿Qué se practicó?</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Etiqueta label</h3>
+        <p>El atributo <code>for</code> une la etiqueta con el campo, así al hacer clic en el texto también se activa el control.</p>
+      </article>
+      <article class="card">
+        <h3>Tipos de input</h3>
+        <p>Se usaron <code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>date</code>, <code>radio</code> y <code>checkbox</code>.</p>
+      </article>
+      <article class="card">
+        <h3>Validación</h3>
+        <p><code>required</code>, <code>minlength</code>, <code>min</code> y <code>max</code> revisan los datos antes de enviarlos.</p>
+      </article>
+    </div>
+
+    <footer class="pie">Actividad 04 · Formulario dentro de una tabla · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById("formulario");
+      var salida = document.getElementById("resultado");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        var datos = new FormData(form);
+        var sexo = datos.get("sexo") || "Sin especificar";
+        salida.innerHTML =
+          '<article class="card">' +
+            '<h3>Registro recibido</h3>' +
+            '<p><strong>' + datos.get("nombre") + '</strong>, tus datos se validaron correctamente.</p>' +
+            '<ul class="lista">' +
+              '<li>Correo: ' + datos.get("correo") + '</li>' +
+              '<li>Edad: ' + (datos.get("edad") || "no indicada") + '</li>' +
+              '<li>Fecha de nacimiento: ' + (datos.get("fecha") || "no indicada") + '</li>' +
+              '<li>Sexo: ' + sexo + '</li>' +
+              '<li>Universidad: ' + (datos.get("universidad") || "no indicada") + '</li>' +
+              '<li>Carrera: ' + (datos.get("carrera") || "no indicada") + '</li>' +
+            '</ul>' +
+          '</article>';
+      });
+
+      form.addEventListener("reset", function () {
+        salida.innerHTML = "";
+      });
+    })();
+  </script>
+</body>
+</html>

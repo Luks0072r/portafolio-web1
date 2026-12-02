@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes de Bootstrap · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    body { padding-bottom: 3rem; }
+    .navbar { background: rgba(8, 11, 20, .92); border-bottom: 1px solid var(--linea); }
+    .navbar .navbar-brand { color: var(--verde); font-family: var(--titulo); letter-spacing: .06em; }
+    .navbar .nav-link { color: var(--suave); }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--verde); }
+    .seccion { margin-top: 2.6rem; }
+    .demo-bloque { padding: 1.3rem; border: 1px solid var(--linea); border-radius: 1rem; background: rgba(16,22,37,.6); }
+    .boton-propio { padding: .5rem .9rem; border: 1px solid var(--ambar); border-radius: .4rem; color: var(--ambar); background: transparent; font-weight: 600; }
+    .fila-botones { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+    .alert { border: 1px solid rgba(255,189,62,.5); }
+    .card { background: rgba(16,22,37,.9); border-color: var(--linea); }
+    .card-title { color: var(--verde); font-family: var(--titulo); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>08</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-8">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 3</span>
+        <span class="pill violeta">Sitio web</span>
+        <span class="pill ambar">8 oct 2026</span>
+      </div>
+      <h1>Componentes de <span>Bootstrap</span></h1>
+      <p class="lead">Primer acercamiento al framework: barra de navegación con menú desplegable y buscador, botones con estilos listos y algunos componentes más.</p>
+    </header>
+
+    <h2>Barra de navegación</h2>
+    <div class="demo-bloque">
+      <nav class="navbar navbar-expand-lg rounded-3 px-3">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Mi sitio</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuDemo" aria-controls="menuDemo" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuDemo">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Unidades</a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Unidad 1 · Fundamentos</a></li>
+                  <li><a class="dropdown-item" href="#">Unidad 2 · HTML y CSS</a></li>
+                  <li><a class="dropdown-item" href="#">Unidad 3 · Bootstrap</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="#">Unidad 4 · JavaScript</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+            </ul>
+            <form class="d-flex" role="search" onsubmit="return false">
+              <input class="form-control me-2" type="search" placeholder="Buscar actividad" aria-label="Buscar">
+              <button class="btn btn-outline-success" type="submit">Buscar</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+      <p style="margin:.8rem 0 0"><small>El menú desplegable se abre con el botón «Unidades» y también funciona en pantallas pequeñas.</small></p>
+    </div>
+
+    <h2>Botones: sin Bootstrap y con Bootstrap</h2>
+    <div class="demo-bloque">
+      <p><strong>Sin Bootstrap:</strong> hay que escribir cada propiedad a mano.</p>
+      <div class="fila-botones" style="margin-bottom:1rem">
+        <button class="boton-propio" type="button">Botón propio</button>
+        <button class="boton-propio" type="button" disabled style="opacity:.45">Deshabilitado</button>
+      </div>
+      <p><strong>Con Bootstrap:</strong> basta con agregar las clases <code>btn</code> y el color.</p>
+      <div class="fila-botones">
+        <button class="btn btn-primary" type="button">Primary</button>
+        <button class="btn btn-success" type="button">Success</button>
+        <button class="btn btn-warning" type="button">Warning</button>
+        <button class="btn btn-danger" type="button">Danger</button>
+        <button class="btn btn-outline-info" type="button">Outline info</button>
+        <button class="btn btn-dark" type="button" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <h2>Alerta y etiquetas</h2>
+    <div class="demo-bloque">
+      <div class="alert alert-warning" role="alert">
+        <strong>Recuerda:</strong> Bootstrap debe cargarse antes de los estilos propios para poder sobrescribir sus reglas.
+      </div>
+      <p style="margin-bottom:.4rem">Etiquetas de estado:</p>
+      <span class="badge text-bg-success">Completado</span>
+      <span class="badge text-bg-warning">En revisión</span>
+      <span class="badge text-bg-danger">Pendiente</span>
+      <span class="badge text-bg-info">Bootstrap 5</span>
+    </div>
+
+    <h2>Tarjetas</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Navbar</h3>
+            <p class="card-text">Agrupa el logotipo, la navegación y el buscador en una barra adaptable.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Dropdown</h3>
+            <p class="card-text">Muestra un menú de opciones sin salir de la página.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title h5">Buttons</h3>
+            <p class="card-text">Colores y tamaños consistentes con una sola clase.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Cómo se enlaza Bootstrap</h2>
+    <pre class="codigo"><code>&lt;!-- CSS en el head --&gt;
+&lt;link rel="stylesheet" href="../../../assets/vendor/bootstrap/css/bootstrap.min.css"&gt;
+
+&lt;!-- JavaScript antes de cerrar el body --&gt;
+&lt;script src="../../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+
+    <div class="aviso">
+      <strong>Conclusión:</strong> Bootstrap no reemplaza a CSS: entrega componentes ya resueltos. Sirve para avanzar rápido, pero hay que entender el HTML y el modelo de cajas para personalizarlo.
+    </div>
+
+    <footer class="pie">Actividad 08 · Componentes de Bootstrap · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+
+  <script src="../../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

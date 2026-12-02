@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grillas: maqueta de blog · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    body { padding-bottom: 2rem; }
+    .blog-nav { background: rgba(8,11,20,.94); border-bottom: 1px solid var(--linea); }
+    .blog-nav .navbar-brand { color: var(--verde); font-family: var(--titulo); }
+    .blog-nav .nav-link { color: var(--suave); }
+    .blog-nav .nav-link.active, .blog-nav .nav-link:hover { color: var(--verde); }
+    .menu-lateral { background: rgba(16,22,37,.7); border: 1px solid var(--linea); border-radius: 1rem; padding: 1.1rem; }
+    .menu-lateral a { display: block; padding: .4rem .55rem; border-radius: .45rem; color: var(--suave); text-decoration: none; }
+    .menu-lateral a:hover, .menu-lateral a.activo { color: var(--verde); background: rgba(0,255,157,.08); }
+    .articulo { background: rgba(16,22,37,.55); border: 1px solid var(--linea); border-radius: 1rem; padding: 1.4rem; }
+    .articulo h2 { margin-top: 0; }
+    .sistema { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-end; justify-content: center; padding: 1.6rem 1rem; margin: 1rem 0; border-radius: 1rem; background: radial-gradient(circle at 20% 30%, rgba(176,108,255,.16), transparent 55%), #05070d; border: 1px solid var(--linea); overflow: hidden; }
+    .planeta { position: relative; border-radius: 50%; box-shadow: inset -8px -10px 18px rgba(0,0,0,.55), 0 0 22px rgba(255,255,255,.08); flex: 0 0 auto; }
+    .p-mercurio { width: 34px; height: 34px; background: radial-gradient(circle at 32% 30%, #cfc8bd, #7a7268); }
+    .p-venus { width: 52px; height: 52px; background: radial-gradient(circle at 32% 30%, #ffe9a8, #b8862f); }
+    .p-tierra { width: 58px; height: 58px; background: radial-gradient(circle at 30% 28%, #8fd7ff, #1d6fbe 55%, #123e6b); }
+    .p-marte { width: 44px; height: 44px; background: radial-gradient(circle at 32% 30%, #ffb08a, #a63c1e); }
+    .p-jupiter { width: 82px; height: 82px; background: repeating-linear-gradient(12deg, #e8c39a 0 8px, #c58d5a 8px 15px, #f0d6b4 15px 22px); }
+    .p-saturno { width: 70px; height: 70px; background: radial-gradient(circle at 32% 30%, #f6e0a8, #b3873f); }
+    .p-saturno::after { content: ""; position: absolute; left: 50%; top: 50%; width: 118px; height: 26px; border: 4px solid rgba(240, 214, 160, .75); border-radius: 50%; transform: translate(-50%, -50%) rotate(-18deg); }
+    .p-urano { width: 56px; height: 56px; background: radial-gradient(circle at 32% 30%, #c8f4f4, #4e9fa6); }
+    .p-neptuno { width: 54px; height: 54px; background: radial-gradient(circle at 32% 30%, #a6b8ff, #2e47a8); }
+    .planeta-card { text-align: center; }
+    .planeta-card p { margin: .4rem 0 0; font-size: .8rem; color: var(--suave); }
+    .dato { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem 0; border-bottom: 1px dashed rgba(168,184,205,.2); font-size: .86rem; }
+    .dato:last-child { border-bottom: 0; }
+    .dato span:last-child { color: var(--verde); font-family: var(--mono); }
+    .blog-pie { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--linea); color: #7f90a8; font-size: .84rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>09</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-9">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 3</span>
+        <span class="pill violeta">Sitio web</span>
+        <span class="pill ambar">9 oct 2026</span>
+      </div>
+      <h1>Grillas: maqueta de <span>blog</span></h1>
+      <p class="lead">Práctica de filas y columnas de Bootstrap que termina en un blog sobre el sistema solar, con menú lateral, artículo principal y datos rápidos.</p>
+    </header>
+
+    <nav class="navbar navbar-expand-md blog-nav rounded-3 px-3 mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Cosmos Blog</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#blogMenu" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="blogMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Sistema solar</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Planetas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <div class="menu-lateral">
+          <h2 class="h6" style="color:var(--verde);font-family:var(--titulo)">Secciones</h2>
+          <a class="activo" href="#">El sistema solar</a>
+          <a href="#">El Sol</a>
+          <a href="#">Planetas interiores</a>
+          <a href="#">Planetas exteriores</a>
+          <a href="#">Satélites y asteroides</a>
+          <a href="#">Exploración espacial</a>
+        </div>
+        <div class="menu-lateral mt-3">
+          <h2 class="h6" style="color:var(--verde);font-family:var(--titulo)">Datos rápidos</h2>
+          <div class="dato"><span>Edad</span><span>4.600 M años</span></div>
+          <div class="dato"><span>Planetas</span><span>8</span></div>
+          <div class="dato"><span>Estrella</span><span>El Sol</span></div>
+          <div class="dato"><span>Diámetro</span><span>~ 9.460 M km</span></div>
+        </div>
+      </aside>
+
+      <div class="col-lg-9">
+        <article class="articulo">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+              <h2>Un vecindario llamado sistema solar</h2>
+              <p>El sistema solar es el conjunto de cuerpos que orbitan alrededor del Sol. Nació hace unos 4.600 millones de años a partir de una nube de gas y polvo que colapsó por su propia gravedad.</p>
+              <p>Está formado por ocho planetas, sus satélites, planetas enanos como Plutón, asteroides y cometas. Todos se mantienen en órbita gracias a la gravedad del Sol, que concentra más del 99 % de la masa del sistema.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="sistema" aria-label="Representación de los planetas">
+                <span class="planeta p-mercurio" title="Mercurio"></span>
+                <span class="planeta p-venus" title="Venus"></span>
+                <span class="planeta p-tierra" title="Tierra"></span>
+                <span class="planeta p-marte" title="Marte"></span>
+                <span class="planeta p-jupiter" title="Júpiter"></span>
+                <span class="planeta p-saturno" title="Saturno"></span>
+                <span class="planeta p-urano" title="Urano"></span>
+                <span class="planeta p-neptuno" title="Neptuno"></span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="mt-4">Los ocho planetas</h3>
+          <div class="row row-cols-2 row-cols-md-4 g-3">
+            <div class="col"><div class="planeta-card"><span class="planeta p-mercurio d-inline-block"></span><p>Mercurio</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-venus d-inline-block"></span><p>Venus</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-tierra d-inline-block"></span><p>Tierra</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-marte d-inline-block"></span><p>Marte</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-jupiter d-inline-block"></span><p>Júpiter</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-saturno d-inline-block"></span><p>Saturno</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-urano d-inline-block"></span><p>Urano</p></div></div>
+            <div class="col"><div class="planeta-card"><span class="planeta p-neptuno d-inline-block"></span><p>Neptuno</p></div></div>
+          </div>
+
+          <div class="row g-3 mt-3">
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h4 class="card-title h6">Interiores o rocosos</h4>
+                  <p class="card-text" style="margin:0;font-size:.92rem">Mercurio, Venus, Tierra y Marte. Tienen superficie sólida, son más pequeños y están más cerca del Sol.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card h-100">
+                <div class="card-body">
+                  <h4 class="card-title h6">Exteriores o gigantes</h4>
+                  <p class="card-text" style="margin:0;font-size:.92rem">Júpiter, Saturno, Urano y Neptuno. Son enormes, gaseosos o helados y poseen muchos satélites.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="blog-pie">Entrada del blog · Actividad 09 · Maqueta construida con el sistema de grillas de Bootstrap.</p>
+        </article>
+      </div>
+    </div>
+
+    <h2>La grilla que se usó</h2>
+    <pre class="codigo"><code>&lt;div class="row g-4"&gt;
+  &lt;aside class="col-lg-3"&gt; menú lateral &lt;/aside&gt;
+  &lt;div class="col-lg-9"&gt;
+    &lt;div class="row g-3"&gt;
+      &lt;div class="col-md-7"&gt; texto &lt;/div&gt;
+      &lt;div class="col-md-5"&gt; imagen &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+    <footer class="pie">Actividad 09 · Grillas: maqueta de blog · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+
+  <script src="../../../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
