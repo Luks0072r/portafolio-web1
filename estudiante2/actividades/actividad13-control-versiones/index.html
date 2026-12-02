@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuentas en GitLab y GitHub · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .pasos-linea { position: relative; margin: 1.2rem 0 1.6rem; padding-left: 2.4rem; }
+    .pasos-linea::before { content: ""; position: absolute; left: .85rem; top: .4rem; bottom: .4rem; width: 2px; background: linear-gradient(var(--verde), var(--violeta)); }
+    .paso { position: relative; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px solid var(--linea); border-radius: .8rem; background: rgba(16,22,37,.75); }
+    .paso::before { content: counter(paso); counter-increment: paso; position: absolute; left: -2.4rem; top: .95rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--verde); color: #04120c; font-family: var(--mono); font-size: .8rem; font-weight: 700; }
+    .pasos-linea { counter-reset: paso; }
+    .paso h3 { margin: 0 0 .25rem; }
+    .paso p { margin: 0; font-size: .93rem; }
+    .perfiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .perfil { padding: 1.2rem; border: 1px solid var(--linea); border-radius: 1rem; background: linear-gradient(160deg, rgba(16,22,37,.95), rgba(8,11,20,.9)); }
+    .perfil .avatar { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; margin-bottom: .8rem; border-radius: 50%; border: 2px solid var(--verde); color: var(--verde); font-family: var(--titulo); font-size: 1.3rem; }
+    .perfil.gitlab .avatar { border-color: var(--ambar); color: var(--ambar); }
+    .perfil h3 { margin: 0 0 .2rem; }
+    .perfil .usuario { color: var(--suave); font-family: var(--mono); font-size: .84rem; margin-bottom: .7rem; }
+    .perfil a { font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>13</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-13">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 5</span>
+        <span class="pill violeta">Evidencia</span>
+        <span class="pill ambar">16 nov 2026</span>
+      </div>
+      <h1>Cuentas en GitLab y <span>GitHub</span></h1>
+      <p class="lead">Registro en las dos plataformas de control de versiones más usadas, configuración de Git en la computadora y primer repositorio publicado.</p>
+    </header>
+
+    <h2>¿Para qué sirve una cuenta?</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Respaldo en la nube</h3>
+        <p>El repositorio local se copia a internet. Si la computadora falla, el historial sigue disponible.</p>
+      </article>
+      <article class="card">
+        <h3>Portafolio público</h3>
+        <p>Cada proyecto se puede compartir con un enlace y mostrar el código a docentes o empleadores.</p>
+      </article>
+      <article class="card">
+        <h3>Trabajo en equipo</h3>
+        <p>Las ramas y los pull requests permiten que varias personas trabajen sin pisarse los cambios.</p>
+      </article>
+    </div>
+
+    <h2>Crear la cuenta de GitHub</h2>
+    <div class="pasos-linea">
+      <div class="paso">
+        <h3>Entrar a github.com</h3>
+        <p>Se abre el sitio oficial y se elige <strong>Sign up</strong>.</p>
+      </div>
+      <div class="paso">
+        <h3>Completar el correo</h3>
+        <p>Se usa un correo activo, una contraseña segura y un nombre de usuario corto.</p>
+      </div>
+      <div class="paso">
+        <h3>Verificar el correo</h3>
+        <p>GitHub envía un código de confirmación que llega en pocos minutos.</p>
+      </div>
+      <div class="paso">
+        <h3>Elegir el plan gratuito</h3>
+        <p>El plan Free alcanza para repositorios públicos y privados con colaboradores.</p>
+      </div>
+      <div class="paso">
+        <h3>Configurar el perfil</h3>
+        <p>Se agrega una foto, una descripción breve y el enlace del portafolio.</p>
+      </div>
+    </div>
+
+    <p>En <strong>GitLab</strong> el proceso es muy parecido: se elige un nombre de usuario, se confirma el correo y se crea el primer proyecto. La diferencia está en la interfaz y en que GitLab permite instalar la versión comunitaria en un servidor propio.</p>
+
+    <h2>Comparación rápida</h2>
+    <table class="tabla">
+      <thead><tr><th>Característica</th><th>GitHub</th><th>GitLab</th></tr></thead>
+      <tbody>
+        <tr><td>Plan gratuito</td><td>Repositorios ilimitados</td><td>Repositorios ilimitados</td></tr>
+        <tr><td>Integración continua</td><td>GitHub Actions</td><td>GitLab CI/CD incluido</td></tr>
+        <tr><td>Comunidad</td><td>La más grande del mundo</td><td>Muy fuerte en empresas</td></tr>
+        <tr><td>Autoalojado</td><td>GitHub Enterprise</td><td>GitLab CE, gratuito</td></tr>
+        <tr><td>Páginas web</td><td>GitHub Pages</td><td>GitLab Pages</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Configurar Git después del registro</h2>
+    <pre class="codigo"><code>git config --global user.name "Enrique Leonel Rodríguez Farfán"
+git config --global user.email "mi-correo@ejemplo.com"
+
+# comprobar la configuración
+git config --list
+
+# crear el primer repositorio y subirlo
+git init
+git add .
+git commit -m "Primer commit"
+git branch -M main
+git remote add origin https://github.com/enriquenova21/mi-proyecto.git
+git push -u origin main</code></pre>
+
+    <h2>Mis perfiles</h2>
+    <div class="perfiles">
+      <article class="perfil">
+        <div class="avatar">GH</div>
+        <h3>GitHub</h3>
+        <p class="usuario">@enriquenova21</p>
+        <p>Repositorios de prácticas, la guía de Git y el sitio de servicios en pareja.</p>
+        <a href="https://github.com/enriquenova21" target="_blank" rel="noopener">Ver perfil →</a>
+      </article>
+      <article class="perfil gitlab">
+        <div class="avatar">GL</div>
+        <h3>GitLab</h3>
+        <p class="usuario">cuenta creada</p>
+        <p>Registro completado para comparar la interfaz y las herramientas de integración continua.</p>
+        <a href="https://gitlab.com/" target="_blank" rel="noopener">Ir a GitLab →</a>
+      </article>
+    </div>
+
+    <div class="aviso">
+      <strong>Diferencia clave:</strong> Git es el programa que guarda el historial en la computadora; GitHub y GitLab son servicios en internet que alojan esos repositorios. Se puede usar Git sin ninguna plataforma.
+    </div>
+
+    <footer class="pie">Actividad 13 · Cuentas en GitLab y GitHub · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>

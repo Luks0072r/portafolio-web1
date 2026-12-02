@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Repositorio guia-git-github en GitHub">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#fondo)"/>
+  <rect width="800" height="70" fill="#161b22"/>
+  <text x="45" y="44" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-weight="700" font-size="23">GitHub</text>
+  <text x="755" y="44" text-anchor="end" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="15">github.com/enriquenova21</text>
+  <text x="45" y="130" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="18">enriquenova21 /</text>
+  <text x="215" y="130" fill="#00ff9d" font-family="Segoe UI, sans-serif" font-weight="700" font-size="24">guia-git-github</text>
+  <rect x="45" y="152" width="92" height="30" rx="15" fill="#161b22" stroke="#30363d"/>
+  <text x="91" y="172" text-anchor="middle" fill="#a8b8cd" font-family="Segoe UI, sans-serif" font-size="14">Public</text>
+  <text x="45" y="215" fill="#a8b8cd" font-family="Segoe UI, sans-serif" font-size="17">Guía de Git y GitHub con barra de avance, buscador de comandos y preguntas frecuentes.</text>
+  <g transform="translate(45 250)">
+    <rect width="710" height="54" rx="8" fill="#161b22" stroke="#30363d"/>
+    <text x="22" y="33" fill="#e8f7ff" font-family="Consolas, monospace" font-size="16">main</text>
+    <text x="90" y="33" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="15">· 4 commits · HTML · CSS · JavaScript</text>
+  </g>
+  <g transform="translate(45 330)">
+    <rect width="710" height="120" rx="10" fill="#161b22" stroke="#30363d"/>
+    <circle cx="30" cy="34" r="7" fill="#00ff9d"/>
+    <text x="52" y="40" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="16">Agrega la guía completa de comandos y el buscador</text>
+    <text x="678" y="40" text-anchor="end" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="14">hace 2 días</text>
+    <circle cx="30" cy="78" r="7" fill="#b06cff"/>
+    <text x="52" y="84" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="16">Guarda el avance de los pasos en localStorage</text>
+    <text x="678" y="84" text-anchor="end" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="14">hace 3 días</text>
+    <circle cx="30" cy="118" r="7" fill="#ffbd3e"/>
+    <text x="52" y="124" fill="#e8f7ff" font-family="Segoe UI, sans-serif" font-size="16">Crea la estructura inicial de la guía</text>
+  </g>
+  <text x="45" y="485" fill="#7f90a8" font-family="Segoe UI, sans-serif" font-size="14">Captura de referencia del repositorio · Actividad 14 · 2026</text>
+</svg>

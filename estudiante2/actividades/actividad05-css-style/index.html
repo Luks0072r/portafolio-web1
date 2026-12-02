@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reglas CSS con chistes · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    /* SELECTOR POR ETIQUETA: afecta a todos los chistes */
+    .chiste {
+      margin: 1rem 0;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--linea);
+      border-radius: .9rem;
+      background: rgba(8, 11, 20, .68);
+    }
+    .chiste p { margin: 0 0 .6rem; color: var(--texto); font-size: 1.02rem; }
+
+    /* SELECTOR POR CLASE: solo los chistes con esta clase */
+    .chiste.destacado {
+      border-color: rgba(176, 108, 255, .55);
+      background: linear-gradient(150deg, rgba(176,108,255,.12), rgba(8,11,20,.7));
+      box-shadow: 0 18px 40px rgba(176,108,255,.12);
+    }
+
+    /* SELECTOR POR ID: gana sobre los anteriores */
+    #chiste-final {
+      border-color: var(--ambar);
+      background: rgba(255, 189, 62, .08);
+    }
+    #chiste-final p { color: #ffe9b8; }
+
+    .selector {
+      display: inline-block;
+      margin-bottom: .6rem;
+      padding: .18rem .55rem;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: .74rem;
+      letter-spacing: .04em;
+      color: var(--verde);
+      background: rgba(0, 255, 157, .1);
+      border: 1px solid rgba(0, 255, 157, .25);
+    }
+    .chiste.destacado .selector { color: var(--violeta); background: rgba(176,108,255,.12); border-color: rgba(176,108,255,.4); }
+    #chiste-final .selector { color: var(--ambar); background: rgba(255,189,62,.12); border-color: rgba(255,189,62,.4); }
+
+    details { margin-top: .5rem; }
+    summary { cursor: pointer; color: var(--verde); font-weight: 600; }
+    details p { margin: .5rem 0 0; color: var(--suave); }
+
+    .prioridad { margin: 1rem 0; padding: .8rem 1rem; border-left: 3px solid var(--violeta); background: rgba(176,108,255,.07); border-radius: .4rem .8rem .8rem .4rem; color: var(--suave); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>05</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-5">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 2</span>
+        <span class="pill violeta">Sitio web</span>
+        <span class="pill ambar">14 sept 2026</span>
+      </div>
+      <h1>Reglas CSS con <span>chistes</span></h1>
+      <p class="lead">Una página para reír un rato y, de paso, entender los selectores por etiqueta, por clase y por id sin salir del mismo archivo HTML.</p>
+    </header>
+
+    <h2>Chistes de programadores</h2>
+    <p>Los tres bloques usan el mismo HTML base, pero cada uno se pinta con un selector distinto. Abre el remate con un clic.</p>
+
+    <article class="chiste">
+      <span class="selector">selector: .chiste</span>
+      <h3>El bug</h3>
+      <p>¿Por qué los programadores prefieren el modo oscuro?</p>
+      <details>
+        <summary>Ver remate</summary>
+        <p>Porque la luz atrae bugs.</p>
+      </details>
+    </article>
+
+    <article class="chiste destacado">
+      <span class="selector">selector: .chiste.destacado</span>
+      <h3>Binario</h3>
+      <p>Hay 10 tipos de personas en el mundo.</p>
+      <details>
+        <summary>Ver remate</summary>
+        <p>Las que entienden binario y las que no.</p>
+      </details>
+    </article>
+
+    <article class="chiste" id="chiste-final">
+      <span class="selector">selector: #chiste-final</span>
+      <h3>El médico</h3>
+      <p>—Doctor, me duele cuando hago clic aquí.</p>
+      <details>
+        <summary>Ver remate</summary>
+        <p>—Entonces no haga clic ahí. ¿Ya probó reiniciar?</p>
+      </details>
+    </article>
+
+    <h2>Los tres selectores</h2>
+    <table class="tabla">
+      <thead><tr><th>Selector</th><th>Sintaxis</th><th>Alcance</th></tr></thead>
+      <tbody>
+        <tr><td>Por etiqueta</td><td><code>p { … }</code></td><td>Todos los párrafos de la página</td></tr>
+        <tr><td>Por clase</td><td><code>.chiste { … }</code></td><td>Todos los elementos con class="chiste"</td></tr>
+        <tr><td>Por id</td><td><code>#chiste-final { … }</code></td><td>Un único elemento con ese id</td></tr>
+      </tbody>
+    </table>
+
+    <div class="prioridad">
+      <strong>Prioridad:</strong> cuando dos reglas afectan al mismo elemento, gana la más específica. Un <code>id</code> pesa más que una <code>clase</code>, y una clase pesa más que una etiqueta.
+    </div>
+
+    <h2>El mismo estilo, tres caminos</h2>
+    <pre class="codigo"><code>&lt;style&gt;
+  /* etiqueta */
+  p { color: #e8f7ff; }
+
+  /* clase */
+  .destacado { border-color: #b06cff; }
+
+  /* id */
+  #chiste-final { background: #2a2109; }
+&lt;/style&gt;</code></pre>
+
+    <p>Todo este CSS está escrito dentro de la etiqueta <code>&lt;style&gt;</code> del documento. En la siguiente actividad el mismo diseño se mueve a un archivo externo.</p>
+
+    <footer class="pie">Actividad 05 · Reglas CSS con chistes · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>

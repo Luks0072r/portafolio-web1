@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tipos de hosting · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+  <style>
+    .duelo { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin: 1.4rem 0; }
+    .plan { padding: 1.3rem; border: 1px solid var(--linea); border-radius: 1rem; background: linear-gradient(160deg, rgba(16,22,37,.96), rgba(8,11,20,.95)); }
+    .plan.destacado { border-color: rgba(176,108,255,.5); box-shadow: 0 18px 44px rgba(176,108,255,.12); }
+    .plan .precio { font-family: var(--titulo); font-size: 2rem; color: var(--verde); margin: .2rem 0 .8rem; }
+    .plan.destacado .precio { color: var(--violeta); }
+    .plan ul { margin: .5rem 0 0; padding-left: 1.15rem; color: var(--suave); }
+    .plan li { margin-bottom: .35rem; }
+    .plan .si { color: #7cf5c4; }
+    .plan .no { color: #ff9eb2; }
+    .barra-comp { display: grid; grid-template-columns: 8rem 1fr 3.2rem; align-items: center; gap: .6rem; margin: .5rem 0; font-size: .9rem; }
+    .barra-comp .riel { height: .55rem; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+    .barra-comp .relleno { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--verde), var(--violeta)); }
+    .checks { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .6rem; }
+    .checks li { padding: .7rem .9rem; border: 1px solid var(--linea); border-radius: .7rem; color: var(--suave); }
+    .checks li::before { content: "✓"; color: var(--verde); margin-right: .55rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>02</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-2">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 1</span>
+        <span class="pill violeta">Documento</span>
+        <span class="pill ambar">14 ago 2026</span>
+      </div>
+      <h1>Tipos de <span>hosting</span></h1>
+      <p class="lead">Todo sitio web necesita un lugar donde vivir. Este informe compara las dos opciones más comunes: el hosting compartido y el servidor dedicado.</p>
+    </header>
+
+    <h2>¿Qué es el hosting?</h2>
+    <p>El <strong>hosting</strong> es el servicio que guarda los archivos de un sitio web en un servidor conectado a internet las 24 horas. Ese servidor entrega las páginas cuando alguien las visita y se encarga de que el dominio apunte a él mediante el DNS.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Espacio en disco</h3>
+        <p>Cada plan reserva una cantidad de gigabytes para las páginas, las imágenes y las bases de datos.</p>
+      </article>
+      <article class="card">
+        <h3>Transferencia</h3>
+        <p>Es el tráfico mensual permitido: cuántas veces se descargan los archivos del sitio.</p>
+      </article>
+      <article class="card">
+        <h3>Disponibilidad</h3>
+        <p>El porcentaje del mes que el servidor permanece encendido y respondiendo, normalmente 99,9 %.</p>
+      </article>
+    </div>
+
+    <h2>Compartido vs. dedicado</h2>
+    <p>La diferencia principal está en cuántos clientes usan el mismo servidor y cuánto control tiene cada uno sobre él.</p>
+
+    <table class="tabla">
+      <thead><tr><th>Criterio</th><th>Hosting compartido</th><th>Servidor dedicado</th></tr></thead>
+      <tbody>
+        <tr><td>Recursos</td><td>Se reparten entre varios sitios</td><td>Todo el equipo es para un cliente</td></tr>
+        <tr><td>Precio</td><td>Desde unos 3 a 10 USD al mes</td><td>Desde 80 a 300 USD al mes</td></tr>
+        <tr><td>Administración</td><td>La empresa proveedora se encarga</td><td>La configura el cliente o su equipo</td></tr>
+        <tr><td>Rendimiento</td><td>Puede bajar si otro sitio consume mucho</td><td>Estable y predecible</td></tr>
+        <tr><td>Seguridad</td><td>Compartida entre todos los inquilinos</td><td>Aislada y configurable</td></tr>
+        <tr><td>Ideal para</td><td>Portafolios, blogs y sitios pequeños</td><td>Tiendas grandes, bases de datos y apps</td></tr>
+      </tbody>
+    </table>
+
+    <div class="duelo">
+      <article class="plan">
+        <span class="pill">Opción económica</span>
+        <h3>Hosting compartido</h3>
+        <p class="precio">3–10 USD / mes</p>
+        <p>Varios sitios conviven en el mismo servidor y comparten procesador, memoria y disco.</p>
+        <ul>
+          <li class="si">Barato y fácil de contratar.</li>
+          <li class="si">Panel de control incluido (cPanel).</li>
+          <li class="si">Instalación de WordPress o MySQL con un clic.</li>
+          <li class="no">Menos potencia si el vecino consume mucho.</li>
+          <li class="no">Poca libertad para cambiar la configuración.</li>
+        </ul>
+      </article>
+
+      <article class="plan destacado">
+        <span class="pill violeta">Opción profesional</span>
+        <h3>Servidor dedicado</h3>
+        <p class="precio">80–300 USD / mes</p>
+        <p>Una máquina completa solo para un proyecto, con acceso total al sistema operativo.</p>
+        <ul>
+          <li class="si">Máximo rendimiento y recursos garantizados.</li>
+          <li class="si">Control total de la seguridad y los puertos.</li>
+          <li class="si">Permite instalar cualquier software.</li>
+          <li class="no">Precio alto para proyectos pequeños.</li>
+          <li class="no">Requiere conocimientos de administración.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h2>Comparación rápida</h2>
+    <div class="barra-comp"><span>Precio</span><span class="riel"><span class="relleno" style="width:20%"></span></span><span>Bajo</span></div>
+    <div class="barra-comp"><span>Rendimiento</span><span class="riel"><span class="relleno" style="width:45%"></span></span><span>Medio</span></div>
+    <div class="barra-comp"><span>Control</span><span class="riel"><span class="relleno" style="width:35%"></span></span><span>Bajo</span></div>
+    <div class="barra-comp"><span>Escalabilidad</span><span class="riel"><span class="relleno" style="width:50%"></span></span><span>Media</span></div>
+    <p style="margin-top:.4rem"><small>Las barras representan el hosting compartido frente a un dedicado, que llega al 100 % en todas las categorías.</small></p>
+
+    <h2>¿Cómo elegir?</h2>
+    <ul class="checks">
+      <li>Si es un portafolio o un blog personal, empieza con compartido.</li>
+      <li>Si el sitio recibe muchas visitas o procesa pagos, necesitas más recursos.</li>
+      <li>Si no quieres administrar el servidor, elige un plan administrado.</li>
+      <li>Si manejas datos sensibles, revisa el aislamiento y los respaldos.</li>
+      <li>Calcula el crecimiento antes de pagar por un dedicado que todavía no usas.</li>
+    </ul>
+
+    <div class="aviso">
+      <strong>Conclusión:</strong> no existe un hosting mejor para todos. El compartido gana en precio y simplicidad; el dedicado gana en potencia y control. La decisión depende del tráfico, el presupuesto y cuánto tiempo se quiere dedicar a la administración.
+    </div>
+
+    <footer class="pie">Actividad 02 · Tipos de hosting · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>

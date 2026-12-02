@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS en un archivo externo · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>06</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-6">← Volver al portafolio</a>
+  </header>
+
+  <main class="hoja">
+    <header class="portada">
+      <span class="sello">Unidad 2 · CSS externo</span>
+      <h1>Simón Bolívar</h1>
+      <p class="bajada">El Libertador de América · 1783 – 1830</p>
+      <p class="fecha">Actividad del 17 de septiembre de 2026</p>
+    </header>
+
+    <section>
+      <h2>Quién fue</h2>
+      <p><strong>Simón José Antonio de la Santísima Trinidad Bolívar Palacios Ponte y Blanco</strong> nació en Caracas el 24 de julio de 1783. Fue militar, político y uno de los líderes más importantes de la independencia de América Latina frente al dominio español.</p>
+      <p>Su formación estuvo marcada por viajes a Europa y por las ideas de la Ilustración. En 1810 se sumó a la junta independentista de Caracas y, desde entonces, dedicó su vida a construir repúblicas libres en el continente.</p>
+      <p>Su proyecto más ambicioso fue la <strong>Gran Colombia</strong>, una república que reunía los territorios de la actual Colombia, Venezuela, Ecuador y Panamá. Aunque el proyecto no sobrevivió a las divisiones políticas, su pensamiento dejó una huella profunda en la historia de la región.</p>
+    </section>
+
+    <section>
+      <h2>Sus logros</h2>
+      <ul class="logros">
+        <li><strong>Independencia de Venezuela:</strong> lideró la campaña que culminó en 1821 con la batalla de Carabobo.</li>
+        <li><strong>Independencia de Colombia:</strong> la batalla de Boyacá, en 1819, abrió el camino para la libertad del Virreinato de Nueva Granada.</li>
+        <li><strong>Independencia de Ecuador:</strong> la batalla de Pichincha, en 1822, selló la liberación de la Real Audiencia de Quito.</li>
+        <li><strong>Independencia de Perú y Bolivia:</strong> participó en las campañas finales del sur y dio nombre a la República de Bolivia.</li>
+        <li><strong>Creación de la Gran Colombia:</strong> unificó varios territorios bajo un mismo gobierno entre 1819 y 1831.</li>
+        <li><strong>Pensamiento integracionista:</strong> defendió la unión de los pueblos latinoamericanos frente a las potencias extranjeras.</li>
+      </ul>
+    </section>
+
+    <blockquote>
+      «Un pueblo ignorante es un instrumento ciego de su propia destrucción.»
+      <cite>— Simón Bolívar</cite>
+    </blockquote>
+
+    <section>
+      <h2>El CSS vive en otro archivo</h2>
+      <p>Esta página no tiene etiquetas <code>&lt;style&gt;</code>. Todo el diseño —colores, tipografía, márgenes y tarjetas— se carga desde <code>estilos.css</code> con una sola línea en el <code>&lt;head&gt;</code>:</p>
+      <pre class="codigo">&lt;link rel="stylesheet" href="estilos.css"&gt;</pre>
+      <p>Así el HTML queda dedicado al contenido. Si mañana cambia el color de la portada, se edita un único archivo y todas las páginas que lo enlacen cambian a la vez.</p>
+    </section>
+
+    <section>
+      <h2>Ventajas del CSS externo</h2>
+      <div class="ventajas">
+        <article>
+          <h3>Reutilización</h3>
+          <p>Un mismo archivo puede dar estilo a decenas de páginas del sitio.</p>
+        </article>
+        <article>
+          <h3>Orden</h3>
+          <p>El contenido y el diseño quedan separados y son más fáciles de leer.</p>
+        </article>
+        <article>
+          <h3>Mantenimiento</h3>
+          <p>Un cambio en la hoja se aplica en todo el sitio sin tocar cada HTML.</p>
+        </article>
+        <article>
+          <h3>Rendimiento</h3>
+          <p>El navegador guarda el archivo en caché y lo reutiliza al navegar.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="pie">
+      Actividad 06 · CSS en un archivo externo · Enrique Leonel Rodríguez Farfán · 2026
+    </footer>
+  </main>
+</body>
+</html>

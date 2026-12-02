@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es" data-paleta="lima" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enrique Rodríguez Farfán · Portafolio Web I</title>
+  <meta name="description" content="Actividades de Desarrollo Web I de Enrique Leonel Rodríguez Farfán, ordenadas por unidad y fecha.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../assets/css/portafolio.css">
+  <script src="../assets/js/comun.js"></script>
+</head>
+<body data-estudiante="estudiante2">
+  <a class="salto boton" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="barra-interior">
+      <a class="logo" href="../index.html"><span class="logo-caja">W1</span><span class="texto-logo">Portafolio Web I</span></a>
+      <nav aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../estudiante1/index.html">Lucas</a>
+        <a href="index.html" aria-current="page">Enrique</a>
+      </nav>
+      <button type="button" class="boton-tema" id="botonTema" aria-label="Cambiar tema"><i class="bi bi-moon-stars-fill"></i></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="cabecera-estudiante">
+      <div class="contenedor cabecera-grid">
+        <div class="bru ficha revelar">
+          <span class="sticker">Estudiante 2</span>
+          <span class="etiqueta">Desarrollo Web I · Grupo C · 2026</span>
+          <h1>Enrique<br>Rodríguez Farfán</h1>
+          <p>De las primeras etiquetas HTML a un sitio colaborativo con ramas, commits y JavaScript: este es mi recorrido del semestre.</p>
+          <div class="acciones">
+            <button type="button" class="boton p2" id="botonPresentar"><i class="bi bi-easel2-fill"></i> Modo presentación</button>
+            <a class="boton" href="https://github.com/enriquenova21" target="_blank" rel="noopener"><i class="bi bi-github"></i> Mi GitHub</a>
+          </div>
+        </div>
+        <div class="bru recibo revelar" id="recibo" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="contenedor zona-trabajos">
+      <aside class="bru indice" aria-label="Filtros de actividades">
+        <h2>Índice</h2>
+        <div class="buscador">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label class="visually-hidden" for="buscar">Buscar actividad</label>
+          <input type="search" id="buscar" placeholder="Buscar: css, git, café…" autocomplete="off">
+        </div>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por unidad"></div>
+      </aside>
+
+      <div>
+        <p class="resultado-info" id="resultadoInfo" aria-live="polite"></p>
+        <div id="listaActividades"></div>
+        <noscript>
+          <div class="bru vacio">
+            <h3>Esta página necesita JavaScript</h3>
+            <p>Activa JavaScript para ver las tarjetas. Mientras tanto, puedes abrir las actividades desde la carpeta <code>estudiante1/actividades/</code>.</p>
+          </div>
+        </noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span><strong>Enrique Leonel Rodríguez Farfán</strong> · Desarrollo Web I · Univalle <span id="anio">2026</span></span>
+      <a class="boton chico secundario" href="../index.html"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+    </div>
+  </footer>
+
+  <!-- Detalles de una actividad -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="detalleTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title titulo" id="detalleTitulo">Detalles</h2>
+          <button type="button" class="btn-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body" id="detalleCuerpo"></div>
+        <div class="modal-footer justify-content-start gap-2" id="detallePie"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de capturas -->
+  <div class="modal fade" id="modalVisor" tabindex="-1" aria-label="Captura ampliada" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title titulo">Captura</h2>
+          <button type="button" class="btn-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body"><img class="visor-img" id="visorImg" src="data:," alt="Captura ampliada de la actividad"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modo presentación -->
+  <div class="presentacion" id="presentacion" role="dialog" aria-modal="true" aria-label="Modo presentación">
+    <div class="pres-barra">
+      <span class="titulo">Modo presentación</span>
+      <div class="pres-progreso" aria-hidden="true"><span id="presProgreso"></span></div>
+      <span class="mono" id="presContador">1 / 1</span>
+      <button type="button" class="btn-cerrar" id="presCerrar" aria-label="Salir del modo presentación"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="pres-cuerpo" id="presCuerpo">
+      <div class="bru pres-info" id="presInfo"></div>
+      <div class="pres-vista">
+        <div class="marco-vista bru">
+          <div class="marco-barra"><i class="bi bi-eye"></i> <span id="presRuta"></span></div>
+          <iframe id="presFrame" src="about:blank" title="Vista de la actividad"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="pres-controles">
+      <button type="button" class="boton secundario" id="presAnterior"><i class="bi bi-arrow-left"></i> Anterior</button>
+      <button type="button" class="boton" id="presSiguiente">Siguiente <i class="bi bi-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="../assets/js/estudiante.js"></script>
+</body>
+</html>

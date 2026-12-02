@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet y web · Enrique Rodríguez</title>
+  <link rel="stylesheet" href="../../../assets/css/fuentes.css">
+  <link rel="stylesheet" href="../_comun/actividad.css">
+</head>
+<body>
+  <header class="top">
+    <a class="marca" href="../../index.html"><b>02</b><span>Enrique Rodríguez</span></a>
+    <a class="volver" href="../../index.html#act-1">← Volver al portafolio</a>
+  </header>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="kicker">
+        <span class="pill">Unidad 1</span>
+        <span class="pill violeta">Documento</span>
+        <span class="pill ambar">13 ago 2026</span>
+      </div>
+      <h1>Internet y <span>web</span></h1>
+      <p class="lead">Qué hay detrás de una dirección web: dominios, direcciones IP, servidores y la diferencia entre una página web y un sistema web.</p>
+    </header>
+
+    <h2>Dominios e IP</h2>
+    <p>Con <code>nslookup</code> se consultó la dirección IP que devuelve el DNS para quince sitios conocidos. El dominio es el nombre fácil de recordar; la IP es la dirección numérica del servidor que atiende la petición.</p>
+
+    <table class="tabla">
+      <thead><tr><th>Sitio</th><th>Dominio</th><th>Dirección IP</th></tr></thead>
+      <tbody>
+        <tr><td>Google</td><td>google.com</td><td>172.217.162.14</td></tr>
+        <tr><td>YouTube</td><td>youtube.com</td><td>142.250.219.206</td></tr>
+        <tr><td>Wikipedia</td><td>wikipedia.org</td><td>195.200.68.224</td></tr>
+        <tr><td>Facebook</td><td>facebook.com</td><td>57.144.206.1</td></tr>
+        <tr><td>Instagram</td><td>instagram.com</td><td>57.144.206.34</td></tr>
+        <tr><td>X</td><td>x.com</td><td>172.66.0.227</td></tr>
+        <tr><td>Amazon</td><td>amazon.com</td><td>98.82.161.185</td></tr>
+        <tr><td>Netflix</td><td>netflix.com</td><td>207.45.73.1</td></tr>
+        <tr><td>GitHub</td><td>github.com</td><td>140.82.112.4</td></tr>
+        <tr><td>Stack Overflow</td><td>stackoverflow.com</td><td>198.252.206.1</td></tr>
+        <tr><td>Microsoft</td><td>microsoft.com</td><td>150.171.110.39</td></tr>
+        <tr><td>OpenAI</td><td>openai.com</td><td>172.64.154.211</td></tr>
+        <tr><td>Univalle</td><td>univalle.edu</td><td>190.104.30.142</td></tr>
+        <tr><td>Mercado Libre</td><td>mercadolibre.com</td><td>13.32.15.23</td></tr>
+        <tr><td>Bolivia.com</td><td>bolivia.com</td><td>34.98.117.90</td></tr>
+      </tbody>
+    </table>
+
+    <h2>¿Para qué sirve el DNS?</h2>
+    <p>El DNS funciona como una agenda: traduce un nombre legible (<code>github.com</code>) a la dirección IP del servidor. Sin ese paso tendríamos que memorizar números para entrar a cada sitio.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Página web</h3>
+        <p>Es un documento con contenido que se abre en el navegador. Puede ser estática o mostrar datos que llegan de un servidor.</p>
+      </article>
+      <article class="card">
+        <h3>Sistema web</h3>
+        <p>Es un conjunto de páginas, programas y una base de datos que trabajan juntos para resolver un proceso completo, como una tienda o un aula virtual.</p>
+      </article>
+      <article class="card">
+        <h3>Cliente y servidor</h3>
+        <p>El navegador pide (cliente) y el servidor responde. En el camino viajan la petición, los encabezados y el contenido de la respuesta.</p>
+      </article>
+    </div>
+
+    <div class="aviso">
+      <strong>Idea clave:</strong> una página web es una parte visible del sistema; el sistema web incluye además la lógica del servidor, la base de datos y los servicios que la alimentan.
+    </div>
+
+    <footer class="pie">Actividad 01 · Internet y web · Enrique Leonel Rodríguez Farfán · 2026</footer>
+  </main>
+</body>
+</html>
