@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es" data-paleta="portada" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portafolio Web I · Lucas Castedo y Enrique Rodríguez</title>
+  <meta name="description" content="Portafolio de Desarrollo Web I (Univalle): todas las actividades del semestre de Lucas Castedo Pérez y Enrique Leonel Rodríguez Farfán.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/fuentes.css">
+  <link rel="stylesheet" href="assets/css/portafolio.css">
+  <script src="assets/js/comun.js"></script>
+</head>
+<body>
+  <a class="salto boton" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="barra-interior">
+      <a class="logo" href="index.html"><span class="logo-caja">W1</span><span class="texto-logo">Portafolio Web I</span></a>
+      <nav aria-label="Principal">
+        <a class="ocultar-movil" href="#materia">La materia</a>
+        <a class="ocultar-movil" href="#integrantes">Integrantes</a>
+        <a href="estudiante1/index.html">Lucas</a>
+        <a href="estudiante2/index.html">Enrique</a>
+      </nav>
+      <button type="button" class="boton-tema" id="botonTema" aria-label="Cambiar tema"><i class="bi bi-moon-stars-fill"></i></button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Presentación -->
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div class="revelar">
+          <span class="sticker">Grupo C · 2026</span>
+          <h1>
+            <span class="linea">Portafolio</span>
+            <span class="linea"><span class="caja-letra">Web I</span></span>
+          </h1>
+          <p class="lead">Todo lo que construimos en Desarrollo Web I, de la primera etiqueta HTML al último <em>pull request</em>. Dos estudiantes, un repositorio y una página para cada uno.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="boton" href="#integrantes"><i class="bi bi-people-fill"></i> Ver integrantes</a>
+            <a class="boton secundario" href="#materia"><i class="bi bi-journal-code"></i> Sobre la materia</a>
+          </div>
+        </div>
+        <div class="hero-pila revelar" aria-hidden="true">
+          <div class="bru hoja hoja-1">
+            <span class="mono">Unidad 2</span>
+            <h3>&lt;table&gt; y &lt;form&gt;</h3>
+            <p>Formularios dentro de tablas y los primeros estilos con <code>style</code>.</p>
+          </div>
+          <div class="bru hoja hoja-2">
+            <span class="mono">Unidad 3</span>
+            <h3>Bootstrap en local</h3>
+            <p>Grillas, carruseles y sitios que se adaptan al celular.</p>
+          </div>
+          <div class="bru hoja hoja-3">
+            <span class="mono">Unidad 5</span>
+            <h3>git push</h3>
+            <p>Ramas, commits y pull requests en un repositorio compartido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- La materia -->
+    <section class="seccion" id="materia">
+      <div class="contenedor">
+        <div class="seccion-titulo revelar">
+          <h2>La <span class="resaltado">materia</span></h2>
+          <span class="etiqueta">Ingeniería de Sistemas · Universidad del Valle</span>
+        </div>
+        <div class="materia-grid">
+          <div class="bru materia-texto revelar">
+            <p><strong>Desarrollo Web I</strong> (Programación Web I) es la primera materia de la carrera dedicada a construir páginas para internet. Empieza por entender cómo funciona la web: dominios, direcciones IP, servidores y tipos de hosting.</p>
+            <p>Después se pasa a la práctica con HTML para la estructura, CSS para el diseño y Bootstrap para que los sitios se vean bien en cualquier pantalla. Con JavaScript las páginas empiezan a responder a lo que hace el usuario.</p>
+            <p class="mb-0">El cierre es el trabajo en equipo con Git y GitHub: cada uno en su rama, con sus propios commits, y todo publicado en GitHub Pages. Este portafolio es el resultado de ese recorrido.</p>
+          </div>
+          <ol class="temario revelar" aria-label="Unidades de la materia">
+            <li class="bru"><span class="u-num">U1</span><span class="u-txt"><strong>Fundamentos de la web</strong><span>Internet, DNS, hosting y servidores</span></span></li>
+            <li class="bru"><span class="u-num">U2</span><span class="u-txt"><strong>HTML y CSS</strong><span>Estructura, tablas, formularios, selectores y modelo de cajas</span></span></li>
+            <li class="bru"><span class="u-num">U3</span><span class="u-txt"><strong>Bootstrap</strong><span>Componentes, grillas y sitios adaptables en local</span></span></li>
+            <li class="bru"><span class="u-num">U4</span><span class="u-txt"><strong>JavaScript</strong><span>Lógica, eventos y manipulación del DOM</span></span></li>
+            <li class="bru"><span class="u-num">U5</span><span class="u-txt"><strong>Git y GitHub</strong><span>Control de versiones, ramas y pull requests</span></span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Integrantes -->
+    <section class="seccion" id="integrantes">
+      <div class="contenedor">
+        <div class="seccion-titulo revelar">
+          <h2>Los <span class="resaltado">integrantes</span></h2>
+          <span class="etiqueta">Elige una página</span>
+        </div>
+        <div class="integrantes">
+          <a class="bru integrante integrante-1 revelar" href="estudiante1/index.html">
+            <span class="avatar" aria-hidden="true">LC</span>
+            <span class="rol">Estudiante 1 · rama feat/estudiante1</span>
+            <h3>Lucas Castedo Pérez</h3>
+            <span class="cifras" id="cifras1"></span>
+            <span class="ir">Ver sus actividades <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a class="bru integrante integrante-2 revelar" href="estudiante2/index.html">
+            <span class="avatar" aria-hidden="true">ER</span>
+            <span class="rol">Estudiante 2 · rama feat/estudiante2</span>
+            <h3>Enrique Leonel Rodríguez Farfán</h3>
+            <span class="cifras" id="cifras2"></span>
+            <span class="ir">Ver sus actividades <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+
+        <div class="bru recibo revelar mt-5 mx-auto" id="reciboGrupo"></div>
+        <noscript><p class="text-center mt-3">Activa JavaScript para ver los totales del grupo.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <span><strong>Portafolio Web I</strong> · Universidad del Valle · Santa Cruz · <span id="anio">2026</span></span>
+      <span class="mono">HTML · CSS · JavaScript · Bootstrap</span>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="estudiante1/js/datos.js"></script>
+  <script src="estudiante2/js/datos.js"></script>
+  <script src="assets/js/portada.js"></script>
+</body>
+</html>
